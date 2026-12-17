@@ -1,0 +1,35 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;pb";
+
+message LoginGameResponse {
+    PlayerInfo player_info = 1;   // 玩家信息
+}
+
+
+message CreateRoomResponse {
+    RoomInfo room_info = 2;
+}
+message JoinRoomResponse {
+    RoomInfo room_info = 1;
+}
+
+message ExitRoomResponse {
+}
+
+// 玩家信息
+message PlayerInfo {
+    string uid = 1;            // 用户ID
+    string nickname = 2;      // 昵称
+    string avatar = 3;        // 头像
+}
+
+// 房间信息
+message RoomInfo {
+    int64 room_id = 1;
+    string mode = 2;
+    int32 current_player_count = 3;
+    int32 max_player_count = 4;
+    int32 state = 5;
+}

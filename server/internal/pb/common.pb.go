@@ -253,7 +253,7 @@ var File_common_proto protoreflect.FileDescriptor
 
 const file_common_proto_rawDesc = "" +
 	"\n" +
-	"\fcommon.proto\x12\x06common\"\xa0\x01\n" +
+	"\fcommon.proto\x12\x02pb\"\xa0\x01\n" +
 	"\x06Header\x12\x10\n" +
 	"\x03seq\x18\x01 \x01(\x04R\x03seq\x12\x1d\n" +
 	"\n" +
@@ -261,13 +261,15 @@ const file_common_proto_rawDesc = "" +
 	"\x03uid\x18\x03 \x01(\tR\x03uid\x12\x1b\n" +
 	"\tgame_code\x18\x04 \x01(\x05R\bgameCode\x12\x1c\n" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x18\n" +
-	"\aversion\x18\x06 \x01(\tR\aversion\"`\n" +
-	"\fInputMessage\x12&\n" +
-	"\x06header\x18\x01 \x01(\v2\x0e.common.HeaderR\x06header\x12\x14\n" +
+	"\aversion\x18\x06 \x01(\tR\aversion\"\\\n" +
+	"\fInputMessage\x12\"\n" +
+	"\x06header\x18\x01 \x01(\v2\n" +
+	".pb.HeaderR\x06header\x12\x14\n" +
 	"\x05route\x18\x02 \x01(\tR\x05route\x12\x12\n" +
-	"\x04body\x18\x03 \x01(\fR\x04body\"\xc0\x01\n" +
-	"\rOutputMessage\x12&\n" +
-	"\x06header\x18\x01 \x01(\v2\x0e.common.HeaderR\x06header\x12\x19\n" +
+	"\x04body\x18\x03 \x01(\fR\x04body\"\xbc\x01\n" +
+	"\rOutputMessage\x12\"\n" +
+	"\x06header\x18\x01 \x01(\v2\n" +
+	".pb.HeaderR\x06header\x12\x19\n" +
 	"\bmsg_type\x18\x02 \x01(\rR\amsgType\x12\x1d\n" +
 	"\n" +
 	"error_code\x18\x03 \x01(\tR\terrorCode\x12#\n" +
@@ -289,13 +291,13 @@ func file_common_proto_rawDescGZIP() []byte {
 
 var file_common_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_common_proto_goTypes = []any{
-	(*Header)(nil),        // 0: common.Header
-	(*InputMessage)(nil),  // 1: common.InputMessage
-	(*OutputMessage)(nil), // 2: common.OutputMessage
+	(*Header)(nil),        // 0: pb.Header
+	(*InputMessage)(nil),  // 1: pb.InputMessage
+	(*OutputMessage)(nil), // 2: pb.OutputMessage
 }
 var file_common_proto_depIdxs = []int32{
-	0, // 0: common.InputMessage.header:type_name -> common.Header
-	0, // 1: common.OutputMessage.header:type_name -> common.Header
+	0, // 0: pb.InputMessage.header:type_name -> pb.Header
+	0, // 1: pb.OutputMessage.header:type_name -> pb.Header
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

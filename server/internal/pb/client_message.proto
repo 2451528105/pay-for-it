@@ -1,0 +1,18 @@
+syntax = "proto3";
+package pb;
+
+option go_package = ".;pb";
+
+message LoginGameRequest {
+
+}
+message CreateRoomRequest {
+    string mode = 1;
+}
+message JoinRoomRequest {
+    int64 room_id = 1;
+}
+
+message ExitRoomRequest {
+}
+

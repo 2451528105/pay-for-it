@@ -1,11 +1,11 @@
 extends Node
 
-
+@onready var uid_input: LineEdit = $Panel/UidInput
+@onready var login_button:Button = $Panel/LoginButton
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	login_button.pressed.connect(_on_login_pressed)
 	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_login_pressed()-> void:
+	LoginManager.connect_to_server(uid_input.text)

@@ -9,6 +9,7 @@ enum ws_status_kind{
 var socket:=WebSocketPeer.new()
 var ws_status  = ws_status_kind.UNINIT
 signal message_received(packet:PackedByteArray)
+signal message_ws_connected()
 
 
 	
@@ -20,6 +21,7 @@ func _process(delta: float) -> void:
 	match socket.get_ready_state():
 		WebSocketPeer.STATE_OPEN:
 			ws_status = ws_status_kind.OPEN
+			message_ws_connected.emit()
 			_handle_packages()
 		WebSocketPeer.STATE_CLOSED:
 			ws_status = ws_status_kind.CLOSED
@@ -38,11 +40,12 @@ func _handle_packages()->void:
 	while socket.get_available_packet_count()>0:
 		message_received.emit(socket.get_packet())
 
+
 # 发送请求
 func send_package(packet:PackedByteArray)->Error:
 	if ws_status !=ws_status_kind.OPEN:
 		push_error("ws未连接...")
-		return ERR_CONNECTION_ERROR 
+		return ERR_CONNECTION_ERROR
 	var err :=socket.send(packet)
 	if err != OK:
 		push_error("ws发送失败：%s" % err)

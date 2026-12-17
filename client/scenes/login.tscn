@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://6i1cxs2cwdwn" path="res://scripts/view/login.gd" id="1_pymad"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_so6iy"]
+bg_color = Color(0.75802386, 0.7190831, 0.614589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pymad"]
+bg_color = Color(0.3029542, 0.70502424, 0.42834222, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw41r"]
+bg_color = Color(0.7731345, 0.6700956, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0emk2"]
+bg_color = Color(0, 0.8381623, 0.27196634, 1)
+
 [node name="Login" type="Control" unique_id=431604356]
 layout_mode = 3
 anchors_preset = 15
@@ -10,3 +22,45 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pymad")
+
+[node name="Panel" type="Panel" parent="." unique_id=1236412988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_so6iy")
+
+[node name="UidInput" type="LineEdit" parent="Panel" unique_id=1014548237]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -20.0
+offset_right = 120.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "账号"
+
+[node name="LoginButton" type="Button" parent="Panel" unique_id=731771573]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 76.0
+offset_right = 50.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pymad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nw41r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0emk2")
+text = "登录"
