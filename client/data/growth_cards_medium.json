@@ -1,0 +1,452 @@
+{
+  "regular_schedule": {
+    "title": "规律作息表",
+    "tip": "生物钟准了，人就不那么容易掉线",
+    "art_path": "res://images/growth_card_arts/regular_schedule.png",
+    "value_kind": "HEALTH",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "endurance_train": {
+    "title": "耐力训练",
+    "tip": "坚持住，抗一秒有一秒的欢喜",
+    "art_path": "res://images/growth_card_arts/endurance_train.png",
+    "value_kind": "HEALTH",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 3,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "gym_month_card": {
+    "title": "健身月卡",
+    "tip": "办张月卡开始自律",
+    "art_path": "res://images/growth_card_arts/gym_month_card.png",
+    "value_kind": "HEALTH",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 3,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "outdoor_trail": {
+    "title": "户外越野",
+    "tip": "随风奔跑自由是方向",
+    "art_path": "res://images/growth_card_arts/outdoor_trail.png",
+    "value_kind": "HEALTH",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 2,
+      "SOCIAL": 4
+    }
+  },
+  "steam_sauna": {
+    "title": "蒸桑拿",
+    "tip": "出一身汗，烦心事也蒸软一点",
+    "art_path": "res://images/growth_card_arts/steam_sauna.png",
+    "value_kind": "HEALTH",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  "lean_meal": {
+    "title": "美味减脂餐",
+    "tip": "好吃，就是没什么味儿",
+    "art_path": "res://images/growth_card_arts/lean_meal.png",
+    "value_kind": "HEALTH",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  "reverse_comeback": {
+    "title": "逆风翻盘",
+    "tip": "逆风不摆 顺风不浪",
+    "art_path": "res://images/growth_card_arts/reverse_comeback.png",
+    "value_kind": "MIND",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "meditate_ten_min": {
+    "title": "冥想十分钟",
+    "tip": "感受脉搏、呼吸与血液流动",
+    "art_path": "res://images/growth_card_arts/meditate_ten_min.png",
+    "value_kind": "MIND",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 2
+    }
+  },
+  "drain_expert": {
+    "title": "外耗专家",
+    "tip": "这事儿不赖我",
+    "art_path": "res://images/growth_card_arts/drain_expert.png",
+    "value_kind": "MIND",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 3,
+      "SOCIAL": 3
+    }
+  },
+  "go_veteran": {
+    "title": "围棋老手",
+    "tip": "急手少了，败局也能多看两步",
+    "art_path": "res://images/growth_card_arts/go_veteran.png",
+    "value_kind": "MIND",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  "steady_play": {
+    "title": "稳定发挥",
+    "tip": "不追求神来一笔，先把基本盘稳住",
+    "art_path": "res://images/growth_card_arts/steady_play.png",
+    "value_kind": "MIND",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "clutch player": {
+    "title": "关键先生",
+    "tip": "是时候展现真正的技术了",
+    "art_path": "res://images/growth_card_arts/clutch player.png",
+    "value_kind": "MIND",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  "side_hustle_pro": {
+    "title": "兼职小能手",
+    "tip": "下班正是挣外块的好时候",
+    "art_path": "res://images/growth_card_arts/side_hustle_pro.png",
+    "value_kind": "SKILL",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  "standard_workflow": {
+    "title": "标准化工作流",
+    "tip": "需求过审了吗",
+    "art_path": "res://images/growth_card_arts/standard_workflow.png",
+    "value_kind": "SKILL",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "ai_regular": {
+    "title": "AI熟手",
+    "tip": "这事儿交给AI就好了",
+    "art_path": "res://images/growth_card_arts/ai_regular.png",
+    "value_kind": "SKILL",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 2
+    }
+  },
+  "solid_execution": {
+    "title": "可靠执行力",
+    "tip": "我办事儿,你放心",
+    "art_path": "res://images/growth_card_arts/solid_execution.png",
+    "value_kind": "SKILL",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 4,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "money_manager": {
+    "title": "理财高手",
+    "tip": "见证复利神力！",
+    "art_path": "res://images/growth_card_arts/money_manager.png",
+    "value_kind": "SKILL",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 4,
+      "SOCIAL": 4
+    }
+  },
+  "no_ball_boy": {
+    "title": "没篮少年",
+    "tip": "哥们儿真铁",
+    "art_path": "res://images/growth_card_arts/no_ball_boy.png",
+    "value_kind": "SKILL",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 5,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "counter_notes": {
+    "title": "反常识笔记",
+    "tip": "换个角度，问题就很明显了",
+    "art_path": "res://images/growth_card_arts/counter_notes.png",
+    "value_kind": "COGNITION",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "high_view": {
+    "title": "高位观察",
+    "tip": "会当临绝顶",
+    "art_path": "res://images/growth_card_arts/high_view.png",
+    "value_kind": "COGNITION",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  "chance_radar": {
+    "title": "机会雷达",
+    "tip": "这是个机会",
+    "art_path": "res://images/growth_card_arts/chance_radar.png",
+    "value_kind": "COGNITION",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  "model_thinking": {
+    "title": "模型思维",
+    "tip": "想法乱不乱，模型说了算",
+    "art_path": "res://images/growth_card_arts/model_thinking.png",
+    "value_kind": "COGNITION",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 4,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "trend_watcher": {
+    "title": "风口观察者",
+    "tip": "等风来",
+    "art_path": "res://images/growth_card_arts/trend_watcher.png",
+    "value_kind": "COGNITION",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  "reading_habit": {
+    "title": "手不释卷",
+    "tip": "书中自有颜如玉",
+    "art_path": "res://images/growth_card_arts/reading_habit.png",
+    "value_kind": "COGNITION",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  "friend_of_friend": {
+    "title": "朋友的朋友",
+    "tip": "这就是我和你经常提起的那个朋友",
+    "art_path": "res://images/growth_card_arts/friend_of_friend.png",
+    "value_kind": "SOCIAL",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "social_small_win": {
+    "title": "社交小成",
+    "tip": "这人我熟，找他啥事儿？",
+    "art_path": "res://images/growth_card_arts/social_small_win.png",
+    "value_kind": "SOCIAL",
+    "point": 2,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "word_of_mouth": {
+    "title": "口碑发酵",
+    "tip": "出来混，身份都是朋友们给的",
+    "art_path": "res://images/growth_card_arts/word_of_mouth.png",
+    "value_kind": "SOCIAL",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "lady_friend": {
+    "title": "妇女之友",
+    "tip": "夫人们，是时候来一场紧张刺激的麻将局了",
+    "art_path": "res://images/growth_card_arts/lady_friend.png",
+    "value_kind": "SOCIAL",
+    "point": 3,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 4,
+      "SOCIAL": 0
+    }
+  },
+  "opposite_bro": {
+    "title": "异性兄弟",
+    "tip": "哥们儿，能不能好好防，上点儿对抗！",
+    "art_path": "res://images/growth_card_arts/opposite_bro.png",
+    "value_kind": "SOCIAL",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 4,
+      "MIND": 0,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "smooth_fixer": {
+    "title": "圆场小能手",
+    "tip": "这话又说回来了",
+    "art_path": "res://images/growth_card_arts/smooth_fixer.png",
+    "value_kind": "SOCIAL",
+    "point": 4,
+    "level": "MEDIUM",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  }
+}

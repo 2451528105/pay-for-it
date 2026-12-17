@@ -1,0 +1,47 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 编辑器
+.idea/
+.vscode/
+.vs/
+*.suo
+*.user
+*.swp
+*~
+
+# 本地环境变量
+.env
+.env.*
+!.env.example
+
+# Go 服务端
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+dist/
+vendor/
+go.work
+go.work.sum
+
+# Python 工具
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Godot 4 客户端
+# .godot/ 含导入缓存、着色器缓存、UID 缓存，编辑器会重新生成
+.godot/
+# 官方模板里的 /android/ 是相对 Godot 工程根目录；本仓库工程在 client/
+client/android/
+# CSV 翻译生成的二进制
+*.translation

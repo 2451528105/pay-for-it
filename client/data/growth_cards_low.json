@@ -1,0 +1,602 @@
+{
+  "early_sleep": {
+    "title": "早睡企鹅",
+    "tip": "先把身体叫醒，大脑的拖延症才比较好谈判",
+    "art_path": "res://images/growth_card_arts/early_sleep.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "morning_run": {
+    "title": "晨跑企鹅",
+    "tip": "没病跑两步",
+    "art_path": "res://images/growth_card_arts/morning_run.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "nutritious_bento": {
+    "title": "营养便当",
+    "tip": "科学搭配，营养均衡",
+    "art_path": "res://images/growth_card_arts/nutritious_bento.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  "physical_exam": {
+    "title": "定期体检",
+    "tip": "按时体检，及时掌控身体状况",
+    "art_path": "res://images/growth_card_arts/physical_exam.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 2
+    }
+  },
+  "thermos_tactics": {
+    "title": "保温杯战术",
+    "tip": "手暖了，生活也会跟着慢半拍",
+    "art_path": "res://images/growth_card_arts/thermos_tactics.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  "stretch_five_min": {
+    "title": "拉伸五分钟",
+    "tip": "伸个懒腰，世界暂时没那么挤",
+    "art_path": "res://images/growth_card_arts/stretch_five_min.png",
+    "value_kind": "HEALTH",
+    "point": 1,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "walk_dog": {
+    "title": "遛狗",
+    "tip": "每日的出门理由",
+    "art_path": "res://images/growth_card_arts/walk_dog.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "sunbath": {
+    "title": "日光浴",
+    "tip": "晒一会儿，像给心情充个电",
+    "art_path": "res://images/growth_card_arts/sunbath.png",
+    "value_kind": "HEALTH",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "deep_breath": {
+    "title": "深呼吸练习",
+    "tip": "吸——呼——好了，又多活了一秒",
+    "art_path": "res://images/growth_card_arts/deep_breath.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 1
+    }
+  },
+  "unbreakable_man": {
+    "title": "不破防企鹅",
+    "tip": "破防一次很贵，今日恕不接单",
+    "art_path": "res://images/growth_card_arts/unbreakable_man.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 2
+    }
+  },
+  "emotion_memo": {
+    "title": "情绪备忘录",
+    "tip": "糟心事通通备份，为美好腾出空间",
+    "art_path": "res://images/growth_card_arts/emotion_memo.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "calm_three_sec": {
+    "title": "冷静三秒钟",
+    "tip": "三秒后，怒火可能自己先尴尬了",
+    "art_path": "res://images/growth_card_arts/calm_three_sec.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "slack_recover": {
+    "title": "摸鱼恢复术",
+    "tip": "打个小盹儿，给自个儿回回血",
+    "art_path": "res://images/growth_card_arts/slack_recover.png",
+    "value_kind": "MIND",
+    "point": 1,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "weekend_reboot": {
+    "title": "周末重启",
+    "tip": "Ctrl+周末，把这周的卡顿清一清",
+    "art_path": "res://images/growth_card_arts/weekend_reboot.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  "take_it_easy": {
+    "title": "小事不慌",
+    "tip": "区区小事，不必介怀",
+    "art_path": "res://images/growth_card_arts/take_it_easy.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "hold_stress": {
+    "title": "抗压小企鹅",
+    "tip": "事已至此，先吃饭吧",
+    "art_path": "res://images/growth_card_arts/hold_stress.png",
+    "value_kind": "MIND",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "ai_basics": {
+    "title": "AI入门",
+    "tip": "打开新世界的门缝，然后溜缝儿进去",
+    "art_path": "res://images/growth_card_arts/ai_basics.png",
+    "value_kind": "SKILL",
+    "point": 1,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 3
+    }
+  },
+  "crash_course_online": {
+    "title": "速成网课",
+    "tip": "倍速啃完，混个眼熟",
+    "art_path": "res://images/growth_card_arts/crash_course_online.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "desk_hotkeys": {
+    "title": "工位快捷键",
+    "tip": "少点几下，手也轻松点儿",
+    "art_path": "res://images/growth_card_arts/desk_hotkeys.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 1
+    }
+  },
+  "learn_in_work": {
+    "title": "干中学",
+    "tip": "做着做着就会咯",
+    "art_path": "res://images/growth_card_arts/learn_in_work.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "fadeaway_shot": {
+    "title": "后仰跳投",
+    "tip": "进不进无所谓，帅就完事儿了",
+    "art_path": "res://images/growth_card_arts/fadeaway_shot.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "sidestep": {
+    "title": "闪身步",
+    "tip": "侧身一让，麻烦先过去",
+    "art_path": "res://images/growth_card_arts/sidestep.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  "square_dance": {
+    "title": "广场舞",
+    "tip": "乌蒙山连着山外山~",
+    "art_path": "res://images/growth_card_arts/square_dance.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "big_cleanup": {
+    "title": "大扫除",
+    "tip": "一屋不扫，何以扫工位",
+    "art_path": "res://images/growth_card_arts/big_cleanup.png",
+    "value_kind": "SKILL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  "bulb_moment": {
+    "title": "灯泡时刻",
+    "tip": "谁是下一个关键先生",
+    "art_path": "res://images/growth_card_arts/bulb_moment.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "review_notes": {
+    "title": "复盘笔记",
+    "tip": "昨天的坑，是今天的路标",
+    "art_path": "res://images/growth_card_arts/review_notes.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "rich_world": {
+    "title": "世界那么大",
+    "tip": "屏幕外还有加载不完的场景",
+    "art_path": "res://images/growth_card_arts/rich_world.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  "first_principles": {
+    "title": "第一性原理",
+    "tip": "把问题问到它自己开始回答",
+    "art_path": "res://images/growth_card_arts/first_principles.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "under_ice": {
+    "title": "冰面之下",
+    "tip": "冰面不响，不代表下面没戏",
+    "art_path": "res://images/growth_card_arts/under_ice.png",
+    "value_kind": "COGNITION",
+    "point": 1,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "problem_split": {
+    "title": "问题拆解法",
+    "tip": "大象一口吃不下，切片就行",
+    "art_path": "res://images/growth_card_arts/problem_split.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "world_side_b": {
+    "title": "世界B面",
+    "tip": "购物很轻松，快递员却很忙",
+    "art_path": "res://images/growth_card_arts/world_side_b.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  "personal_ip": {
+    "title": "个人IP",
+    "tip": "你不是模板，别把自己另存为副本",
+    "art_path": "res://images/growth_card_arts/personal_ip.png",
+    "value_kind": "COGNITION",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "greeting_practice": {
+    "title": "打招呼练习",
+    "tip": "招呼一响，关系开始荡漾",
+    "art_path": "res://images/growth_card_arts/greeting_practice.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "group_chat_reply": {
+    "title": "群聊接话术",
+    "tip": "已读不回很酷，接梗更像活人",
+    "art_path": "res://images/growth_card_arts/group_chat_reply.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  "remember_names": {
+    "title": "记住名字",
+    "tip": "被叫对名字的人，会偷偷亮一下",
+    "art_path": "res://images/growth_card_arts/remember_names.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "meal_buddy": {
+    "title": "饭搭子",
+    "tip": "今天想吃点儿啥？",
+    "art_path": "res://images/growth_card_arts/meal_buddy.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 2,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "familiar_table": {
+    "title": "熟人局",
+    "tip": "玩儿的就是熟人局",
+    "art_path": "res://images/growth_card_arts/familiar_table.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  "count_me_in": {
+    "title": "算我一个",
+    "tip": "添副碗筷的事儿",
+    "art_path": "res://images/growth_card_arts/count_me_in.png",
+    "value_kind": "SOCIAL",
+    "point": 1,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  "afterwork_ball": {
+    "title": "下班球局",
+    "tip": "球局报备一下，加班幽灵就会散场",
+    "art_path": "res://images/growth_card_arts/afterwork_ball.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "small_favor": {
+    "title": "顺手的事儿",
+    "tip": "手一帮，人情就有了回响",
+    "art_path": "res://images/growth_card_arts/small_favor.png",
+    "value_kind": "SOCIAL",
+    "point": 0,
+    "level": "LOW",
+    "costs": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  }
+}

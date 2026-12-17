@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://c778pgebv2xes"]
+
+[ext_resource type="Texture2D" uid="uid://ds8h60tidicuf" path="res://images/panel_tier1_mint.png" id="1_8w5pg"]
+[ext_resource type="Script" uid="uid://bwmqfmtmsmghv" path="res://scripts/card/growth_card.gd" id="2_1yd6c"]
+[ext_resource type="Texture2D" uid="uid://ds16ixjpt6t7v" path="res://images/growth_card_arts/early_sleep.png" id="2_nvopj"]
+[ext_resource type="Texture2D" uid="uid://dbrkem3c3cg6y" path="res://images/gem_health_green.png" id="3_1yd6c"]
+[ext_resource type="Texture2D" uid="uid://bm2dlqrlkinq4" path="res://images/gem_mind_yellow.png" id="4_we8pq"]
+[ext_resource type="Texture2D" uid="uid://naoy5gyeqcn3" path="res://images/gem_skill_blue.png" id="5_4wvaf"]
+[ext_resource type="Texture2D" uid="uid://bggef22jko37d" path="res://images/gem_cognition_purple.png" id="6_u8dfr"]
+[ext_resource type="Texture2D" uid="uid://caa7vbsbd2fbg" path="res://images/gem_social_pink.png" id="7_hpf3o"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8w5pg"]
+texture = ExtResource("1_8w5pg")
+
+[node name="Panel" type="Panel" unique_id=2080722594]
+offset_right = 120.0
+offset_bottom = 168.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8w5pg")
+script = ExtResource("2_1yd6c")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1293379252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=809874841]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1408369604]
+layout_mode = 2
+
+[node name="PointSlot" type="Control" parent="MarginContainer/VBoxContainer/Head" unique_id=1223571960]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+
+[node name="Point" type="Label" parent="MarginContainer/VBoxContainer/Head/PointSlot" unique_id=143438654]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.5
+offset_top = -11.5
+offset_right = 9.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 16
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/Head" unique_id=1969123038]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_outline_color = Color(0.09984442, 0.602344, 0.38425124, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "早睡早起"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value" type="TextureRect" parent="MarginContainer/VBoxContainer/Head" unique_id=863703447]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_1yd6c")
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=346789945]
+custom_minimum_size = Vector2(104, 80)
+layout_mode = 2
+texture = ExtResource("2_nvopj")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=942275108]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=773280658]
+layout_mode = 2
+
+[node name="Control5" type="Control" parent="MarginContainer/VBoxContainer" unique_id=692370837]
+layout_mode = 2
+
+[node name="Price" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1744361392]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Health" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Price" unique_id=481640890]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Health" unique_id=355034237]
+clip_contents = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_1yd6c")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Price/Health" unique_id=36020154]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "1"
+
+[node name="Mind" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Price" unique_id=1009747435]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Mind" unique_id=307357599]
+clip_contents = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_we8pq")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Price/Mind" unique_id=1686669602]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "1"
+
+[node name="Skill" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Price" unique_id=1410627533]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Skill" unique_id=1111279798]
+clip_contents = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_4wvaf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Price/Skill" unique_id=392512553]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "1"
+
+[node name="Cognition" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Price" unique_id=83481365]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Cognition" unique_id=313191078]
+clip_contents = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_u8dfr")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Price/Cognition" unique_id=907421406]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "1"
+
+[node name="Social" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Price" unique_id=2010875637]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Social" unique_id=133821110]
+clip_contents = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_hpf3o")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Price/Social" unique_id=724688656]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "1"
+
+[node name="Control3" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1728467252]
+layout_mode = 2
+
+[node name="Control6" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1945999343]
+layout_mode = 2
+
+[node name="Control4" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1030176478]
+layout_mode = 2
+
+[node name="Tip" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1889392639]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.09803922, 0.6039216, 0.38431373, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 4
+text = "小咕嘎早睡早起，一整天都充满了能量"
+horizontal_alignment = 2
+autowrap_mode = 2

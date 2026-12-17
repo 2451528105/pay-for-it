@@ -1,0 +1,28 @@
+syntax = "proto3";
+package common;
+
+option go_package = ".;pb";
+
+message Header {
+    uint64 seq = 1;//消息序列号
+    string message_id = 2;//消息ID
+    string uid = 3;//用户ID
+    int32 game_code = 4;//游戏代码
+    int64 timestamp = 5;//时间戳
+    string version = 6;//版本号
+}
+
+message InputMessage{
+    Header header = 1;//请求头
+    string route = 2;//路由
+    bytes body = 3;//消息体
+}
+
+message OutputMessage{
+    Header header = 1;//请求头
+    uint32 msg_type = 2; //消息类型:1-请求,2-响应
+    string error_code = 3; //错误码
+    string error_message = 4; //错误信息
+    string route = 5; //路由
+    bytes body = 6; //消息体
+}

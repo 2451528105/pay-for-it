@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dbnyjej2vi8qc"]
+
+[ext_resource type="Texture2D" uid="uid://c58d23escdtwv" path="res://images/panel_tier2_purple.png" id="1_qxmhk"]
+
+[resource]
+texture = ExtResource("1_qxmhk")

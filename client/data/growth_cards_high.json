@@ -1,0 +1,302 @@
+{
+  "gym_year_card": {
+    "title": "健身年卡",
+    "tip": "月卡已到期，续一张年卡吧",
+    "art_path": "res://images/growth_card_arts/gym_year_card.png",
+    "value_kind": "HEALTH",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  "marathon_runner": {
+    "title": "马拉松选手",
+    "tip": "速度是七迈，心情是自由自在",
+    "art_path": "res://images/growth_card_arts/marathon_runner.png",
+    "value_kind": "HEALTH",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  "mountain_conqueror": {
+    "title": "山川征服者",
+    "tip": "山不说话，山就在那里",
+    "art_path": "res://images/growth_card_arts/mountain_conqueror.png",
+    "value_kind": "HEALTH",
+    "point": 6,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 7,
+      "SOCIAL": 0
+    }
+  },
+  "doctor_immune": {
+    "title": "医生绝缘体",
+    "tip": "一天一个苹果，一年不用去医院",
+    "art_path": "res://images/growth_card_arts/doctor_immune.png",
+    "value_kind": "HEALTH",
+    "point": 7,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 6,
+      "SKILL": 0,
+      "COGNITION": 6,
+      "SOCIAL": 0
+    }
+  },
+  "mr_optimist": {
+    "title": "乐观先生",
+    "tip": "雨天行人的每把伞都是路上盛放的花",
+    "art_path": "res://images/growth_card_arts/mr_optimist.png",
+    "value_kind": "MIND",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 5,
+      "SOCIAL": 5
+    }
+  },
+  "mind_devotee": {
+    "title": "心学拥趸",
+    "tip": "知行合一，经世致用",
+    "art_path": "res://images/growth_card_arts/mind_devotee.png",
+    "value_kind": "MIND",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 6,
+      "SOCIAL": 0
+    }
+  },
+  "clutch_turnaround": {
+    "title": "绝境翻盘",
+    "tip": "不，这把还没有输",
+    "art_path": "res://images/growth_card_arts/clutch_turnaround.png",
+    "value_kind": "MIND",
+    "point": 6,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 7,
+      "SOCIAL": 0
+    }
+  },
+  "unbreakable_mind": {
+    "title": "无法破防之人",
+    "tip": "一点儿防备都没有，怎么会被破防呢",
+    "art_path": "res://images/growth_card_arts/unbreakable_mind.png",
+    "value_kind": "MIND",
+    "point": 7,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 6,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "project_finisher": {
+    "title": "项目终结者",
+    "tip": "立项容易，成功收尾的人才是主角",
+    "art_path": "res://images/growth_card_arts/project_finisher.png",
+    "value_kind": "SKILL",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  "exec_ceiling": {
+    "title": "执行力天花板",
+    "tip": "一个黑匣子，只负责输入输出，过程不可查",
+    "art_path": "res://images/growth_card_arts/exec_ceiling.png",
+    "value_kind": "SKILL",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 5,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  "ai_expert": {
+    "title": "AI专家",
+    "tip": "我已完全掌握了AI",
+    "art_path": "res://images/growth_card_arts/ai_expert.png",
+    "value_kind": "SKILL",
+    "point": 6,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 7
+    }
+  },
+  "finance_master": {
+    "title": "理财大师",
+    "tip": "钱只会流向钱更多的方向",
+    "art_path": "res://images/growth_card_arts/finance_master.png",
+    "value_kind": "SKILL",
+    "point": 7,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 7
+    }
+  },
+  "market_operator": {
+    "title": "操盘手",
+    "tip": "这把我接管了",
+    "art_path": "res://images/growth_card_arts/market_operator.png",
+    "value_kind": "COGNITION",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  "trend_helmsman": {
+    "title": "风口掌舵人",
+    "tip": "我亦是风口本身",
+    "art_path": "res://images/growth_card_arts/trend_helmsman.png",
+    "value_kind": "COGNITION",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 7,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "vast_reading": {
+    "title": "遍览群书",
+    "tip": "为往圣继绝学",
+    "art_path": "res://images/growth_card_arts/vast_reading.png",
+    "value_kind": "COGNITION",
+    "point": 6,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 7,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "high_dim_view": {
+    "title": "高纬观察",
+    "tip": "换个角度也说不清楚，那就换个维度",
+    "art_path": "res://images/growth_card_arts/high_dim_view.png",
+    "value_kind": "COGNITION",
+    "point": 7,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 5,
+      "MIND": 7,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "social_mastery": {
+    "title": "社交大成",
+    "tip": "四海之内不仅仅都是兄弟，还有姐妹",
+    "art_path": "res://images/growth_card_arts/social_mastery.png",
+    "value_kind": "SOCIAL",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 5,
+      "SOCIAL": 0
+    }
+  },
+  "social_butterfly": {
+    "title": "交际花",
+    "tip": "好一朵人间交际花呀",
+    "art_path": "res://images/growth_card_arts/social_butterfly.png",
+    "value_kind": "SOCIAL",
+    "point": 5,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 5,
+      "SOCIAL": 0
+    }
+  },
+  "reliable_partner": {
+    "title": "最可靠的伙伴",
+    "tip": "放心交给你后背",
+    "art_path": "res://images/growth_card_arts/reliable_partner.png",
+    "value_kind": "SOCIAL",
+    "point": 6,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 5,
+      "MIND": 6,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  "middleman": {
+    "title": "中间人",
+    "tip": "中间人主要起到一个中间的作用",
+    "art_path": "res://images/growth_card_arts/middleman.png",
+    "value_kind": "SOCIAL",
+    "point": 7,
+    "level": "HIGH",
+    "costs": {
+      "HEALTH": 5,
+      "MIND": 0,
+      "SKILL": 7,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  }
+}
