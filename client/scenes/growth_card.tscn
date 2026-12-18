@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c778pgebv2xes"]
 
 [ext_resource type="Texture2D" uid="uid://ds8h60tidicuf" path="res://images/panel_tier1_mint.png" id="1_8w5pg"]
-[ext_resource type="Script" uid="uid://bwmqfmtmsmghv" path="res://scripts/card/growth_card.gd" id="2_1yd6c"]
+[ext_resource type="Script" uid="uid://bwmqfmtmsmghv" path="res://scripts/view/growth_card.gd" id="2_1yd6c"]
 [ext_resource type="Texture2D" uid="uid://ds16ixjpt6t7v" path="res://images/growth_card_arts/early_sleep.png" id="2_nvopj"]
 [ext_resource type="Texture2D" uid="uid://dbrkem3c3cg6y" path="res://images/gem_health_green.png" id="3_1yd6c"]
 [ext_resource type="Texture2D" uid="uid://bm2dlqrlkinq4" path="res://images/gem_mind_yellow.png" id="4_we8pq"]
@@ -105,8 +105,8 @@ size_flags_horizontal = 6
 theme_override_constants/separation = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Health" unique_id=355034237]
-clip_contents = true
 custom_minimum_size = Vector2(10, 10)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -126,8 +126,8 @@ size_flags_horizontal = 6
 theme_override_constants/separation = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Mind" unique_id=307357599]
-clip_contents = true
 custom_minimum_size = Vector2(10, 10)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -147,8 +147,8 @@ size_flags_horizontal = 6
 theme_override_constants/separation = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Skill" unique_id=1111279798]
-clip_contents = true
 custom_minimum_size = Vector2(10, 10)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -168,8 +168,8 @@ size_flags_horizontal = 6
 theme_override_constants/separation = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Cognition" unique_id=313191078]
-clip_contents = true
 custom_minimum_size = Vector2(10, 10)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -189,8 +189,8 @@ size_flags_horizontal = 6
 theme_override_constants/separation = 1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Price/Social" unique_id=133821110]
-clip_contents = true
 custom_minimum_size = Vector2(10, 10)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
