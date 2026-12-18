@@ -1,7 +1,7 @@
 package ws
 
 type WebsocketServer struct {
-	onByteMessage func(msg []byte)
+	onByteMessage func(c *Connection, msg []byte)
 	onTextMessage func(msg string)
 	onDisconnect  func(uid string)
 }
@@ -10,7 +10,7 @@ func NewWebsocketServer() *WebsocketServer {
 	return &WebsocketServer{}
 }
 
-func (s *WebsocketServer) HandleByteMessage(fn func(msg []byte)) {
+func (s *WebsocketServer) HandleByteMessage(fn func(c *Connection, msg []byte)) {
 	s.onByteMessage = fn
 }
 
@@ -21,8 +21,8 @@ func (s *WebsocketServer) HandleDisconnect(fn func(uid string)) {
 	s.onDisconnect = fn
 }
 
-func (s *WebsocketServer) OnByteMessage(msg []byte) {
-	s.onByteMessage(msg)
+func (s *WebsocketServer) OnByteMessage(c *Connection, msg []byte) {
+	s.onByteMessage(c, msg)
 }
 
 func (s *WebsocketServer) OnTextMessage(msg string) {

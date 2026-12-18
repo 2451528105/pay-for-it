@@ -20,8 +20,9 @@ func _process(delta: float) -> void:
 	socket.poll()
 	match socket.get_ready_state():
 		WebSocketPeer.STATE_OPEN:
-			ws_status = ws_status_kind.OPEN
-			message_ws_connected.emit()
+			if ws_status != ws_status_kind.OPEN:
+				ws_status = ws_status_kind.OPEN
+				message_ws_connected.emit()
 			_handle_packages()
 		WebSocketPeer.STATE_CLOSED:
 			ws_status = ws_status_kind.CLOSED

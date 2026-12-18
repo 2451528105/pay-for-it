@@ -17,14 +17,13 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GrowthCardCatalog="*uid://bpslgs0rk2xh0"
-LoadManager="*uid://ccasx8jwx43ew"
-net="*uid://bgche60ko81wy"
-LoginManager="*uid://cxa71o8x6cgl0"
-Config="*uid://ceuqhlm1rdlbk"
-WsMessageManager="*uid://bi8arpcy5ho0k"
+NetConfig="*uid://ceuqhlm1rdlbk"
 PlayerInfo="*uid://dwfhififeaura"
+GrowthCardCatalog="*uid://bpslgs0rk2xh0"
+Net="*uid://bgche60ko81wy"
 Network="*uid://43xc88mf7bey"
+LoadManager="*uid://ccasx8jwx43ew"
+LoginManager="*uid://cxa71o8x6cgl0"
 App="*uid://bin0bgqiovsn7"
 
 [physics]

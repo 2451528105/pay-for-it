@@ -5,8 +5,7 @@ var _handlers:={}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	net.message_received.connect(_on_packet)
-	
+	Net.message_received.connect(_on_packet)
 
 func _on_packet(packet:PackedByteArray) -> void:
 	var msg:=CommonOutputMessage.new()
@@ -24,14 +23,19 @@ func _on_packet(packet:PackedByteArray) -> void:
 	_handlers[route].call(msg.get_body())
 	
 	
-# 发送请求todo
+# 发送请求
 func send_request(route:String,body: PackedByteArray)->void:
 	_seq +=1
 	var msg:=CommonInputMessage.new()
 	var header :=msg.new_header()
 	header.set_seq(_seq)
 	header.set_uid(PlayerInfo.uid)
-
+	header.set_timestamp(int(Time.get_unix_time_from_system()*1000))
+	header.set_version(NetConfig.version)
+	header.set_game_code(NetConfig.game_code)
+	msg.set_body(body)
+	msg.set_route(route)
+	Net.send_package(msg.to_bytes())
 
 # 注册路由
 func register_handler(route: String,handler:Callable,msg_type:GDScript)->void:

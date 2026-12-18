@@ -1,9 +1,12 @@
 package main
 
-import "server/internal/game"
+import (
+	"server/internal"
+	"time"
+)
 
 func main() {
-	if err := game.Init(); err != nil {
+	if err := internal.Start(time.Now()); err != nil {
 		panic(err)
 	}
 }

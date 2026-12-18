@@ -1,4 +1,4 @@
-extends Node
+extends Control
 
 @onready var uid_input: LineEdit = $Panel/UidInput
 @onready var login_button:Button = $Panel/LoginButton
