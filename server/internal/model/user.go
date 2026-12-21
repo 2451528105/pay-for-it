@@ -5,6 +5,7 @@ type User struct {
 	Nickname     string `json:"nickname" redis:"nickname"`
 	Email        string `json:"email" redis:"email"`
 	Sex          string `json:"sex" redis:"sex"`
+	IconURL      string `json:"icon_url" redis:"icon_url"`
 	PasswordHash string `json:"password_hash" redis:"-"`
 	RoomID       int64  `gorm:"-" json:"room_id" redis:"room_id"`
 	Online       bool   `gorm:"-" json:"online" redis:"online"`

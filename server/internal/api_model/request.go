@@ -1,12 +1,14 @@
 package api_model
 
-type LoginResponse struct {
+type LoginRequest struct {
 	UID      string `json:"uid"`
-	Nickname string `json:"nickname"`
-	Sex      string `json:"sex"`
+	Password string `json:"password"`
 }
-type RegisterResponse struct {
+type RegisterRequest struct {
 	UID      string `json:"uid"`
+	Password string `json:"password"`
 	Nickname string `json:"nickname"`
+	Email    string `json:"email"`
 	Sex      string `json:"sex"`
+	IconURL  string `json:"icon_url"`
 }
