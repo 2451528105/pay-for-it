@@ -43,8 +43,9 @@ func GetFullRoute(version, route string) string {
 	return fmt.Sprintf("%s:%s", version, route)
 }
 
-func Handler[I any](fn func(*ws.Connection, *I)) MessageHandler {
-	return func(g *Game, s *ws.Connection, msg *pb.InputMessage) error {
+func Handler[I any](fn func(Context, *I)) MessageHandler {
+	return func(g *Game, c *ws.Connection, msg *pb.InputMessage) error {
+		ctx := newDefaultContext(g, c, msg)
 		var in I
 		if len(msg.GetBody()) > 0 {
 			// if err := Unmarshal(msg.GetBody(), &in); err != nil {
@@ -60,7 +61,7 @@ func Handler[I any](fn func(*ws.Connection, *I)) MessageHandler {
 			proto.Unmarshal(msg.GetBody(), pm)
 		}
 		fmt.Println("收到玩家请求：" + msg.GetHeader().String())
-		fn(s, &in)
+		fn(ctx, &in)
 		return nil
 	}
 }

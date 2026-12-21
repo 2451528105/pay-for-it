@@ -13,7 +13,7 @@ func _on_packet(packet:PackedByteArray) -> void:
 	if err != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 		push_error("包解析失败： %s" % err)
 		return
-	if msg.get_error_code()!="":
+	if msg.get_error_code() != WsError.Success:
 		push_error(msg.get_error_message())
 		return
 	var route :=msg.get_route()

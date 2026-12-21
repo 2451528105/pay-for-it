@@ -2,8 +2,11 @@ package game
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
+	"server/internal/api_model"
+	"server/internal/service"
 	"server/pkg/consts"
 	"server/pkg/tools"
 	"server/pkg/ws"
@@ -11,6 +14,8 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
+	"github.com/redis/go-redis/v9"
+	"gorm.io/gorm"
 )
 
 const (
@@ -26,6 +31,8 @@ type Game struct {
 	wsServer  *ws.WebsocketServer // ws服务
 	netServer *http.Server        //网络服务
 	urm       *UserRequestManager //用户请求管理器
+	orm       *gorm.DB
+	rds       redis.UniversalClient
 }
 
 func NewGame() *Game {
@@ -51,17 +58,24 @@ func (g *Game) Start() (err error) {
 	//初始化用户请求管理器
 	g.urm = NewUserRequestManager(g.processUserRequest)
 
+	//初始化数据库
+	g.orm, err = NewPgsqlClient()
+	if err != nil {
+		return err
+	}
+	//初始化redis
+	g.rds, err = NewRedisClient()
+	if err != nil {
+		return err
+	}
+	service.Init(g.orm, g.rds)
+
 	mux := http.NewServeMux()
-
 	//初始化websocket服务路由
-	if err := g.initWSMux(mux); err != nil {
-		return err
-	}
+	g.initWSMux(mux)
 
-	//初始化websocket服务路由
-	if err := initHttpMux(mux); err != nil {
-		return err
-	}
+	//初始化http服务路由
+	initHttpMux(mux)
 
 	//启动网络服务
 	if err := g.startupNetServer(mux); err != nil {
@@ -71,7 +85,7 @@ func (g *Game) Start() (err error) {
 }
 
 // 初始化ws路由
-func (g *Game) initWSMux(mux *http.ServeMux) (err error) {
+func (g *Game) initWSMux(mux *http.ServeMux) {
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
 		//ws连接时获取连接的玩家uid
 		uid := r.URL.Query().Get("uid")
@@ -142,12 +156,53 @@ func (g *Game) initWSMux(mux *http.ServeMux) (err error) {
 			}
 		}
 	})
-	return nil
 }
 
 // 初始化http路由
-func initHttpMux(mux *http.ServeMux) (err error) {
-	return nil
+func initHttpMux(mux *http.ServeMux) {
+	fmt.Println("MUX:", mux)
+	mux.HandleFunc(string(consts.LOGIN), func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		var req api_model.LoginRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "invalid body", http.StatusBadRequest)
+			return
+		}
+		resp, err := service.Login(req)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		if err := json.NewEncoder(w).Encode(resp); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
+
+	})
+	mux.HandleFunc(string(consts.REGISTER), func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		var req api_model.RegisterRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "invalid body", http.StatusBadRequest)
+			return
+		}
+		resp, err := service.Register(req)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		if err := json.NewEncoder(w).Encode(resp); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
+
+	})
 }
 
 // 启动网络服务
@@ -175,7 +230,17 @@ func (g *Game) processUserRequest(event *requsetEvent) {
 }
 
 // 登记路由
-func (g *Game) RegisterRoute(route string, handler MessageHandler) {
-	key := GetFullRoute(consts.Version, route)
+func (g *Game) RegisterWsRoute(route consts.WsRoute, handler MessageHandler) {
+	key := GetFullRoute(consts.Version, string(route))
 	g.routes.Store(key, handler)
+}
+
+func (g *Game) SendMessage(uid string, data []byte) {
+	c, ok := g.sessions.Load(uid)
+	if !ok {
+		fmt.Println("[SendMessage] failed,error:session not found,uid:", uid)
+	}
+	if err := c.(*ws.Connection).SendBinary(data); err != nil {
+		fmt.Printf("[SendMessage] failed,error:%v,uid:%s\n", err, uid)
+	}
 }

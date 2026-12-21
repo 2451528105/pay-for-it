@@ -2,7 +2,7 @@ package internal
 
 import (
 	"server/internal/game"
-	"server/internal/handler"
+	"server/internal/handler/ws"
 	"server/pkg/consts"
 	"time"
 )
@@ -12,10 +12,10 @@ func Start(startAt time.Time) error {
 	g := game.NewGame()
 
 	//注册路由
-	g.RegisterRoute(consts.LOGIN, game.Handler(handler.Login))
-	g.RegisterRoute(consts.CREATE_ROOM, game.Handler(handler.CreateRoom))
-	g.RegisterRoute(consts.JOIN_ROOM, game.Handler(handler.JoinRoom))
-	g.RegisterRoute(consts.EXIT_ROOM, game.Handler(handler.ExitRoom))
+	g.RegisterWsRoute(consts.LOGIN_GAME, game.Handler(ws.LoginGame))
+	g.RegisterWsRoute(consts.CREATE_ROOM, game.Handler(ws.CreateRoom))
+	g.RegisterWsRoute(consts.JOIN_ROOM, game.Handler(ws.JoinRoom))
+	g.RegisterWsRoute(consts.EXIT_ROOM, game.Handler(ws.ExitRoom))
 
 	//启动游戏实例
 	if err := g.Start(); err != nil {

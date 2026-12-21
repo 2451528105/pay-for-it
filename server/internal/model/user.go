@@ -1,0 +1,11 @@
+package model
+
+type User struct {
+	UID          string `gorm:"primaryKey" json:"uid" redis:"uid"`
+	Nickname     string `json:"nickname" redis:"nickname"`
+	Email        string `json:"email" redis:"email"`
+	Sex          string `json:"sex" redis:"sex"`
+	PasswordHash string `json:"password_hash" redis:"-"`
+	RoomID       int64  `gorm:"-" json:"room_id" redis:"room_id"`
+	Online       bool   `gorm:"-" json:"online" redis:"online"`
+}

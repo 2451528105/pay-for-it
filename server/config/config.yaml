@@ -1,0 +1,12 @@
+postgres:
+  host: 127.0.0.1
+  port: 5432
+  user: postgres
+  password: postgres
+  dbname: pay-for-it
+redis:
+  addr: 127.0.0.1:6379
+  client_name: pay-for-it
+  username: 
+  password: admin123
+  db: 0
