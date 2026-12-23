@@ -17,7 +17,7 @@ func getUserFromHot(uid string) (*model.User, error) {
 	return &user, nil
 }
 
-func saveUserFromHot(user *model.User) error {
+func saveUserToHot(user *model.User) error {
 	if err := svc.rds.HSet(svc.ctx, fmt.Sprintf(consts.KeyFormatUser, user.UID), user).Err(); err != nil {
 		return err
 	}

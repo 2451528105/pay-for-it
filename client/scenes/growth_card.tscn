@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c778pgebv2xes"]
 
-[ext_resource type="Texture2D" uid="uid://ds8h60tidicuf" path="res://images/panel_tier1_mint.png" id="1_8w5pg"]
+[ext_resource type="Texture2D" uid="uid://ds8h60tidicuf" path="res://images/panel/panel_tier1_mint.png" id="1_8w5pg"]
 [ext_resource type="Script" uid="uid://bwmqfmtmsmghv" path="res://scripts/view/growth_card.gd" id="2_1yd6c"]
 [ext_resource type="Texture2D" uid="uid://ds16ixjpt6t7v" path="res://images/growth_card_arts/early_sleep.png" id="2_nvopj"]
-[ext_resource type="Texture2D" uid="uid://dbrkem3c3cg6y" path="res://images/gem_health_green.png" id="3_1yd6c"]
-[ext_resource type="Texture2D" uid="uid://bm2dlqrlkinq4" path="res://images/gem_mind_yellow.png" id="4_we8pq"]
-[ext_resource type="Texture2D" uid="uid://naoy5gyeqcn3" path="res://images/gem_skill_blue.png" id="5_4wvaf"]
-[ext_resource type="Texture2D" uid="uid://bggef22jko37d" path="res://images/gem_cognition_purple.png" id="6_u8dfr"]
-[ext_resource type="Texture2D" uid="uid://caa7vbsbd2fbg" path="res://images/gem_social_pink.png" id="7_hpf3o"]
+[ext_resource type="Texture2D" uid="uid://dbrkem3c3cg6y" path="res://images/gems/gem_health_green.png" id="3_1yd6c"]
+[ext_resource type="Texture2D" uid="uid://bm2dlqrlkinq4" path="res://images/gems/gem_mind_yellow.png" id="4_we8pq"]
+[ext_resource type="Texture2D" uid="uid://naoy5gyeqcn3" path="res://images/gems/gem_skill_blue.png" id="5_4wvaf"]
+[ext_resource type="Texture2D" uid="uid://bggef22jko37d" path="res://images/gems/gem_cognition_purple.png" id="6_u8dfr"]
+[ext_resource type="Texture2D" uid="uid://caa7vbsbd2fbg" path="res://images/gems/gem_social_pink.png" id="7_hpf3o"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8w5pg"]
 texture = ExtResource("1_8w5pg")

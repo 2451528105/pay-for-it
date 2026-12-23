@@ -6,4 +6,4 @@ if (-not $protos) {
     throw "当前目录下没有 .proto"
 }
 
-protoc --go_out=.  @protos
+protoc -I . --go_out=. @protos

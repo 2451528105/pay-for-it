@@ -89,11 +89,13 @@ func (g *Game) initWSMux(mux *http.ServeMux) {
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
 		//ws连接时获取连接的玩家uid
 		uid := r.URL.Query().Get("uid")
-		if uid == "" {
-			fmt.Println("非法ws连接，缺少uid")
+		token := r.URL.Query().Get("token")
+		fmt.Println("检测到玩家<" + uid + ">请求接入ws连接...")
+		if err := service.CheckToken(uid, token); err != nil {
+			fmt.Printf("token校验失败，err:%v\n", err)
 			return
 		}
-		fmt.Println("检测到玩家<" + uid + ">请求接入ws连接...")
+
 		//尝试升级连接为长连接
 		conn, err := websocket.Accept(w, r, nil)
 		if err != nil {
@@ -112,8 +114,6 @@ func (g *Game) initWSMux(mux *http.ServeMux) {
 		newConnection.Keys["uid"] = uid
 		g.sessions.Store(uid, newConnection)
 		fmt.Println("玩家<" + uid + ">ws连接成功接入...")
-
-		//连接结束时的后处理：关闭并删除连接
 
 		//发送心跳
 		go func() {
@@ -136,6 +136,7 @@ func (g *Game) initWSMux(mux *http.ServeMux) {
 			}
 		}()
 
+		//连接结束时的后处理：关闭并删除连接
 		defer func() {
 			conn.Close(websocket.StatusNormalClosure, "ws服务结束")
 			g.sessions.Delete(uid)

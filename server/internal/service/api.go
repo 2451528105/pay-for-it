@@ -4,6 +4,9 @@ import (
 	"errors"
 	"server/internal/api_model"
 	"server/internal/model"
+	"server/pkg/tools"
+	"strconv"
+	"time"
 
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
@@ -18,14 +21,18 @@ func Login(req api_model.LoginRequest) (resp *api_model.LoginResponse, err error
 	if err != nil {
 		return nil, err
 	}
-	if !CheckPassword(req.Password, user.PasswordHash) {
+	if !checkPassword(req.Password, user.PasswordHash) {
 		return nil, errors.New("invalid password")
 	}
+	user.Token, user.TokenExpire = newToken(user.UID)
+	err = svc.db.Save(&user).Error
+	if err != nil {
+		return nil, err
+	}
 	return &api_model.LoginResponse{
-		UID:      user.UID,
-		Nickname: user.Nickname,
-		Sex:      user.Sex,
-		IconURL:  user.IconURL,
+		UID:         user.UID,
+		Token:       user.Token,
+		TokenExpire: user.TokenExpire,
 	}, nil
 }
 func Register(req api_model.RegisterRequest) (resp *api_model.RegisterResponse, err error) {
@@ -49,6 +56,7 @@ func Register(req api_model.RegisterRequest) (resp *api_model.RegisterResponse, 
 		IconURL:  req.IconURL,
 	}
 	user.PasswordHash, err = hashPassword(req.Password)
+	user.Token, user.TokenExpire = newToken(user.UID)
 	if err != nil {
 		return
 	}
@@ -57,10 +65,9 @@ func Register(req api_model.RegisterRequest) (resp *api_model.RegisterResponse, 
 		return
 	}
 	resp = &api_model.RegisterResponse{
-		UID:      user.UID,
-		Nickname: user.Nickname,
-		Sex:      user.Sex,
-		IconURL:  user.IconURL,
+		UID:         user.UID,
+		Token:       user.Token,
+		TokenExpire: user.TokenExpire,
 	}
 	return
 }
@@ -73,6 +80,31 @@ func hashPassword(password string) (string, error) {
 	return string(hash), nil
 }
 
-func CheckPassword(password, passwordHash string) bool {
+func checkPassword(password, passwordHash string) bool {
 	return bcrypt.CompareHashAndPassword([]byte(passwordHash), []byte(password)) == nil
+}
+
+func newToken(uid string) (token string, TokenExpire int64) {
+	cur := time.Now()
+	token = uid + "_" + strconv.FormatInt(cur.UnixMilli(), 10) + "_" + tools.RandStr(32)
+	TokenExpire = cur.Add(8 * time.Hour).Unix()
+	return
+}
+
+func CheckToken(uid, token string) (err error) {
+	if uid == "" {
+		return errors.New("非法ws连接，缺少uid")
+	}
+	var user model.User
+	err = svc.db.Where("uid=?", uid).First(&user).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return errors.New("invalid uid")
+	}
+	if err != nil {
+		return err
+	}
+	if user.Token != token || user.TokenExpire <= time.Now().Unix() {
+		return errors.New("invalid token")
+	}
+	return nil
 }

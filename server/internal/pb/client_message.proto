@@ -6,8 +6,14 @@ option go_package = ".;pb";
 message LoginGameRequest {
 
 }
+enum RoomMode{
+    ROOM_MODE_UNKNOWN = 0;
+    ROOM_MODE_CUSTOM = 1;
+    ROOM_MODE_MATCH = 2;
+    ROOM_MODE_RANK = 3;
+}
 message CreateRoomRequest {
-    string mode = 1;
+    RoomMode mode = 1;
 }
 message JoinRoomRequest {
     int64 room_id = 1;
@@ -16,3 +22,7 @@ message JoinRoomRequest {
 message ExitRoomRequest {
 }
 
+
+message ReadyRequest {
+    bool ready = 1;
+}

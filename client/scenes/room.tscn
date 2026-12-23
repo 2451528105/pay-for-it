@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bwgfvaq0cj2q4"]
+
+[ext_resource type="Script" uid="uid://bppmfd0s0iv40" path="res://scripts/view/room.gd" id="1_14vil"]
+[ext_resource type="Texture2D" uid="uid://d3smx72nfpv2w" path="res://images/ui/取消准备.png" id="1_85yof"]
+[ext_resource type="Texture2D" uid="uid://cugfb0okmk04b" path="res://images/ui/准备.png" id="2_14vil"]
+[ext_resource type="PackedScene" uid="uid://cr1jd2ecbwymf" path="res://scenes/seat.tscn" id="3_jxe34"]
+
+[node name="Room" type="Control" unique_id=572915078]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_14vil")
+
+[node name="Panel" type="Panel" parent="." unique_id=807220984]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReadyButton" type="CheckButton" parent="Panel" unique_id=1874329940]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -112.0
+offset_top = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_icons/checked = ExtResource("1_85yof")
+theme_override_icons/unchecked = ExtResource("2_14vil")
+
+[node name="SeatBottom" parent="Panel" unique_id=902300745 instance=ExtResource("3_jxe34")]
+layout_mode = 1
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = 0.0
+grow_vertical = 0
+
+[node name="SeatLeft" parent="Panel" unique_id=1106408978 instance=ExtResource("3_jxe34")]
+layout_mode = 1
+anchors_preset = 4
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_right = 250.0
+grow_horizontal = 1
+
+[node name="SeatTop" parent="Panel" unique_id=817918081 instance=ExtResource("3_jxe34")]
+layout_mode = 1
+anchors_preset = 5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 60.0
+grow_vertical = 1
+
+[node name="SeatRight" parent="Panel" unique_id=1601351192 instance=ExtResource("3_jxe34")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_right = 0.0
+grow_horizontal = 0

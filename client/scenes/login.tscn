@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bg8xxj2tkqax6"]
 
 [ext_resource type="Script" uid="uid://6i1cxs2cwdwn" path="res://scripts/view/login.gd" id="1_pymad"]
+[ext_resource type="Texture2D" uid="uid://dumtntcsh3x7t" path="res://images/ui/睁眼-白色.png" id="2_0emk2"]
+[ext_resource type="Texture2D" uid="uid://c20n6eq2pppni" path="res://images/ui/闭眼-白色.png" id="3_cs5o2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_so6iy"]
 bg_color = Color(0.75802386, 0.7190831, 0.614589, 1)
@@ -32,35 +34,63 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_so6iy")
 
-[node name="UidInput" type="LineEdit" parent="Panel" unique_id=1014548237]
+[node name="FormCenter" type="CenterContainer" parent="Panel" unique_id=1795826018]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = -20.0
-offset_right = 120.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="FormColumn" type="VBoxContainer" parent="Panel/FormCenter" unique_id=644843247]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="UidInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1014548237]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
 placeholder_text = "账号"
 
-[node name="LoginButton" type="Button" parent="Panel" unique_id=731771573]
+[node name="PasswordInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1239229496]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "密码"
+secret = true
+secret_character = "*"
+
+[node name="ShowButton" type="CheckButton" parent="Panel/FormCenter/FormColumn/PasswordInput" unique_id=51646560]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = 76.0
-offset_right = 50.0
-offset_bottom = 116.0
+offset_left = 74.0
+offset_top = -21.0
+offset_right = 118.0
+offset_bottom = 19.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_icons/checked = ExtResource("2_0emk2")
+theme_override_icons/unchecked = ExtResource("3_cs5o2")
+
+[node name="ButtonRow" type="HBoxContainer" parent="Panel/FormCenter/FormColumn" unique_id=2107794746]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="LoginButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=731771573]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_pymad")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_nw41r")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0emk2")
 text = "登录"
+
+[node name="ToRegisterButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=1595839406]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pymad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nw41r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0emk2")
+text = "去注册"

@@ -30,7 +30,7 @@ func to_bytes() -> PackedByteArray:
 	var result: PackedByteArray = PackedByteArray()
 	# Field room_info
 	if _room_info != null:
-		result.append_array(ProtoCoreUtils.encode_varint(18))
+		result.append_array(ProtoCoreUtils.encode_varint(10))
 		var msg_data: PackedByteArray = _room_info.to_bytes()
 		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
 		result.append_array(msg_data)
@@ -53,7 +53,7 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 		var wire_type: int = ProtoCoreUtils.get_wire_type(tag)
 
 		match field_number:
-			2:
+			1:
 				# Field room_info
 				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
 						data,

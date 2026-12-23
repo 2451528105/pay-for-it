@@ -8,27 +8,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1238353134]
+[node name="Panel" type="Panel" parent="." unique_id=511506975]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
 
-[node name="MatchButton" type="Button" parent="." unique_id=1576625863]
+[node name="FormCenter" type="CenterContainer" parent="Panel" unique_id=1994262795]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -50.0
-offset_right = 150.0
-offset_bottom = 50.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="FormColumn" type="VBoxContainer" parent="Panel/FormCenter" unique_id=571691357]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="CreateButton" type="Button" parent="Panel/FormCenter/FormColumn" unique_id=1576625863]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 60
-text = "开始匹配"
+text = "创建房间"
+
+[node name="JoinButton" type="Button" parent="Panel/FormCenter/FormColumn" unique_id=1371043614]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "加入房间"

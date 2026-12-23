@@ -11,11 +11,11 @@ enum Kind{
 }
 
 const ICONS := {
-	Kind.HEALTH: preload("res://images/gem_health_green.png"),
-	Kind.MIND: preload("res://images/gem_mind_yellow.png"),
-	Kind.SKILL: preload("res://images/gem_skill_blue.png"),
-	Kind.COGNITION: preload("res://images/gem_cognition_purple.png"),
-	Kind.SOCIAL: preload("res://images/gem_social_pink.png"),
+	Kind.HEALTH: preload(ResPath.GEM_HEALTH),
+	Kind.MIND: preload(ResPath.GEM_MIND),
+	Kind.SKILL: preload(ResPath.GEM_SKILL),
+	Kind.COGNITION: preload(ResPath.GEM_COGNITION),
+	Kind.SOCIAL: preload(ResPath.GEM_SOCIAL),
 }
 
 #成长卡等级

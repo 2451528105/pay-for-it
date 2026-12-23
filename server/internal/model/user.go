@@ -8,5 +8,7 @@ type User struct {
 	IconURL      string `json:"icon_url" redis:"icon_url"`
 	PasswordHash string `json:"password_hash" redis:"-"`
 	RoomID       int64  `gorm:"-" json:"room_id" redis:"room_id"`
+	Token        string `json:"token" redis:"-"`
+	TokenExpire  int64  `json:"token_expire" redis:"-"`
 	Online       bool   `gorm:"-" json:"online" redis:"online"`
 }

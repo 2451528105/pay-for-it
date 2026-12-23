@@ -9,10 +9,12 @@ extends RefCounted
 
 # Fields
 var _room_id: int = 0
-var _mode: String = ""
+var _owner_id: int = 0
+var _mode: ClientMessageRoomMode.RoomMode = 0 as ClientMessageRoomMode.RoomMode
 var _current_player_count: int = 0
 var _max_player_count: int = 0
 var _state: int = 0
+var _seats_info: Array[ServerMessageSeatInfo] = []
 
 # Accessors
 
@@ -25,11 +27,19 @@ func get_room_id() -> int:
 	return _room_id
 
 
-func set_mode(value: String) -> void:
+func set_owner_id(value: int) -> void:
+	_owner_id = value
+
+
+func get_owner_id() -> int:
+	return _owner_id
+
+
+func set_mode(value: ClientMessageRoomMode.RoomMode) -> void:
 	_mode = value
 
 
-func get_mode() -> String:
+func get_mode() -> ClientMessageRoomMode.RoomMode:
 	return _mode
 
 
@@ -57,6 +67,49 @@ func get_state() -> int:
 	return _state
 
 
+func add_seats_info() -> ServerMessageSeatInfo:
+	var item: ServerMessageSeatInfo = ServerMessageSeatInfo.new()
+	_seats_info.append(item)
+	return item
+
+
+func get_seats_info() -> Array[ServerMessageSeatInfo]:
+	return _seats_info
+
+
+# Enum name lookup helpers
+
+
+func _get_enum_name_mode(value: int) -> String:
+	"""Get enum name for mode value."""
+	match value:
+		ClientMessageRoomMode.RoomMode.ROOM_MODE_UNKNOWN:
+			return "ROOM_MODE_UNKNOWN"
+		ClientMessageRoomMode.RoomMode.ROOM_MODE_CUSTOM:
+			return "ROOM_MODE_CUSTOM"
+		ClientMessageRoomMode.RoomMode.ROOM_MODE_MATCH:
+			return "ROOM_MODE_MATCH"
+		ClientMessageRoomMode.RoomMode.ROOM_MODE_RANK:
+			return "ROOM_MODE_RANK"
+		_:
+			return str(value)
+
+
+func _parse_enum_value_mode(name: String) -> int:
+	"""Parse enum value from name for mode."""
+	match name:
+		"ROOM_MODE_UNKNOWN":
+			return ClientMessageRoomMode.RoomMode.ROOM_MODE_UNKNOWN
+		"ROOM_MODE_CUSTOM":
+			return ClientMessageRoomMode.RoomMode.ROOM_MODE_CUSTOM
+		"ROOM_MODE_MATCH":
+			return ClientMessageRoomMode.RoomMode.ROOM_MODE_MATCH
+		"ROOM_MODE_RANK":
+			return ClientMessageRoomMode.RoomMode.ROOM_MODE_RANK
+		_:
+			return 0
+
+
 # Serialization
 
 
@@ -67,24 +120,32 @@ func to_bytes() -> PackedByteArray:
 	if _room_id != 0:
 		result.append_array(ProtoCoreUtils.encode_varint(8))
 		result.append_array(ProtoCoreUtils.encode_varint(_room_id))
+	# Field owner_id
+	if _owner_id != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(16))
+		result.append_array(ProtoCoreUtils.encode_varint(_owner_id))
 	# Field mode
-	if _mode != "":
-		result.append_array(ProtoCoreUtils.encode_varint(18))
-		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_mode)
-		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
-		result.append_array(str_data)
+	if _mode != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(24))
+		result.append_array(ProtoCoreUtils.encode_varint(_mode))
 	# Field current_player_count
 	if _current_player_count != 0:
-		result.append_array(ProtoCoreUtils.encode_varint(24))
+		result.append_array(ProtoCoreUtils.encode_varint(32))
 		result.append_array(ProtoCoreUtils.encode_varint(_current_player_count))
 	# Field max_player_count
 	if _max_player_count != 0:
-		result.append_array(ProtoCoreUtils.encode_varint(32))
+		result.append_array(ProtoCoreUtils.encode_varint(40))
 		result.append_array(ProtoCoreUtils.encode_varint(_max_player_count))
 	# Field state
 	if _state != 0:
-		result.append_array(ProtoCoreUtils.encode_varint(40))
+		result.append_array(ProtoCoreUtils.encode_varint(48))
 		result.append_array(ProtoCoreUtils.encode_varint(_state))
+	# Field seats_info (repeated)
+	for item in _seats_info:
+		result.append_array(ProtoCoreUtils.encode_varint(58))
+		var msg_data: PackedByteArray = item.to_bytes()
+		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
+		result.append_array(msg_data)
 	return result
 
 
@@ -112,7 +173,42 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				_room_id = result["value"]
 				offset += result["size"]
 			2:
+				# Field owner_id
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_owner_id = result["value"]
+				offset += result["size"]
+			3:
 				# Field mode
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_mode = result["value"] as ClientMessageRoomMode.RoomMode
+				offset += result["size"]
+			4:
+				# Field current_player_count
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_current_player_count = result["value"]
+				offset += result["size"]
+			5:
+				# Field max_player_count
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_max_player_count = result["value"]
+				offset += result["size"]
+			6:
+				# Field state
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_state = result["value"]
+				offset += result["size"]
+			7:
+				# Field seats_info
 				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
 						data,
 						offset
@@ -123,29 +219,13 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				var length: int = length_result["value"]
 				if offset + length > data.size():
 					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
-				_mode = ProtoCoreUtils.decode_string(data, offset, length)
+				var msg_data: PackedByteArray = data.slice(offset, offset + length)
+				var msg_item: ServerMessageSeatInfo = ServerMessageSeatInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = msg_item.from_bytes(msg_data)
+				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+					return msg_result
+				_seats_info.append(msg_item)
 				offset += length
-			3:
-				# Field current_player_count
-				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
-				if result["size"] == -1:
-					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
-				_current_player_count = result["value"]
-				offset += result["size"]
-			4:
-				# Field max_player_count
-				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
-				if result["size"] == -1:
-					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
-				_max_player_count = result["value"]
-				offset += result["size"]
-			5:
-				# Field state
-				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
-				if result["size"] == -1:
-					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
-				_state = result["value"]
-				offset += result["size"]
 			_:
 				# Skip unknown field
 				match wire_type:
@@ -184,9 +264,13 @@ func to_text(indent_level: int = 0) -> String:
 	if _room_id != 0:
 		result += indent + "room_id: " + str(_room_id) + "\n"
 
+	# Field owner_id
+	if _owner_id != 0:
+		result += indent + "owner_id: " + str(_owner_id) + "\n"
+
 	# Field mode
-	if _mode != "":
-		result += indent + 'mode: "' + ProtoCoreUtils.escape_string_text_format(_mode) + '"\n'
+	if _mode != 0:
+		result += indent + "mode: " + _get_enum_name_mode(_mode) + "\n"
 
 	# Field current_player_count
 	if _current_player_count != 0:
@@ -199,6 +283,12 @@ func to_text(indent_level: int = 0) -> String:
 	# Field state
 	if _state != 0:
 		result += indent + "state: " + str(_state) + "\n"
+
+	# Repeated field seats_info
+	for item in _seats_info:
+		result += indent + "seats_info {\n"
+		result += item.to_text(indent_level + 1)
+		result += indent + "}\n"
 
 	return result
 
@@ -240,20 +330,48 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
 				_room_id = num_result.int_value
 				pos = num_result.pos
+			"owner_id":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_owner_id = num_result.int_value
+				pos = num_result.pos
 			"mode":
 				# Parse colon
 				if pos < text.length() and text[pos] == ":":
 					pos = pos + 1
 				pos = ProtoCoreUtils.skip_whitespace(text, pos)
 
-				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
-						text,
-						pos
-				)
-				if "error" in str_result:
-					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
-				_mode = str_result["value"]
-				pos = str_result["pos"]
+				# Parse enum value (name or number)
+				if pos < text.length() and not text[pos].is_valid_int() and text[pos] != "-":
+					# Parse as identifier (enum name)
+					var enum_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_identifier(
+							text,
+							pos
+					)
+					if "error" not in enum_result:
+						var enum_name: String = enum_result["value"]
+						var enum_value: int = _parse_enum_value_mode(enum_name)
+						_mode = enum_value as ClientMessageRoomMode.RoomMode
+						pos = enum_result["pos"]
+				else:
+					# Parse as number
+					var enum_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+							text,
+							pos
+					)
+					if enum_result.has_error():
+						return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+					_mode = enum_result.int_value as ClientMessageRoomMode.RoomMode
+					pos = enum_result.pos
 			"current_player_count":
 				# Parse colon
 				if pos < text.length() and text[pos] == ":":
@@ -296,6 +414,39 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
 				_state = num_result.int_value
 				pos = num_result.pos
+			"seats_info":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				# Parse message
+				if pos < text.length() and text[pos] == "{":
+					pos = pos + 1  # Skip opening brace
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+					# Extract message body
+					var msg_start: int = pos
+					var depth: int = 1
+					while pos < text.length() and depth > 0:
+						if text[pos] == "{":
+							depth = depth + 1
+						elif text[pos] == "}":
+							depth = depth - 1
+							if depth == 0:
+								break
+						pos = pos + 1
+
+					var msg_text: String = text.substr(msg_start, pos - msg_start)
+					pos = pos + 1  # Skip closing brace
+
+					var msg_instance: ServerMessageSeatInfo = ServerMessageSeatInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = msg_instance.from_text(
+							msg_text
+					)
+					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+						return parse_result
+					_seats_info.append(msg_instance)
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -328,7 +479,9 @@ func _to_string() -> String:
 
 	if _room_id != 0:
 		parts.append("room_id: " + str(_room_id))
-	if _mode != "":
+	if _owner_id != 0:
+		parts.append("owner_id: " + str(_owner_id))
+	if _mode != 0:
 		parts.append("mode: " + str(_mode))
 	if _current_player_count != 0:
 		parts.append("current_player_count: " + str(_current_player_count))
@@ -336,5 +489,7 @@ func _to_string() -> String:
 		parts.append("max_player_count: " + str(_max_player_count))
 	if _state != 0:
 		parts.append("state: " + str(_state))
+	if _seats_info.size() > 0:
+		parts.append("seats_info: " + str(_seats_info))
 
 	return "RoomInfo { " + ", ".join(parts) + " }"

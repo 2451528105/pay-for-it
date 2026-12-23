@@ -23,7 +23,7 @@ const (
 
 type LoginGameResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	PlayerInfo    *PlayerInfo            `protobuf:"bytes,1,opt,name=player_info,json=playerInfo,proto3" json:"player_info,omitempty"` // 玩家信息
+	UserInfo      *UserInfo              `protobuf:"bytes,1,opt,name=user_info,json=userInfo,proto3" json:"user_info,omitempty"` // 用户信息
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -58,16 +58,16 @@ func (*LoginGameResponse) Descriptor() ([]byte, []int) {
 	return file_server_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *LoginGameResponse) GetPlayerInfo() *PlayerInfo {
+func (x *LoginGameResponse) GetUserInfo() *UserInfo {
 	if x != nil {
-		return x.PlayerInfo
+		return x.UserInfo
 	}
 	return nil
 }
 
 type CreateRoomResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	RoomInfo      *RoomInfo              `protobuf:"bytes,2,opt,name=room_info,json=roomInfo,proto3" json:"room_info,omitempty"`
+	RoomInfo      *RoomInfo              `protobuf:"bytes,1,opt,name=room_info,json=roomInfo,proto3" json:"room_info,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -189,30 +189,26 @@ func (*ExitRoomResponse) Descriptor() ([]byte, []int) {
 	return file_server_message_proto_rawDescGZIP(), []int{3}
 }
 
-// 玩家信息
-type PlayerInfo struct {
+type ReadyResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`           // 用户ID
-	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"` // 昵称
-	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`     // 头像
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *PlayerInfo) Reset() {
-	*x = PlayerInfo{}
+func (x *ReadyResponse) Reset() {
+	*x = ReadyResponse{}
 	mi := &file_server_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *PlayerInfo) String() string {
+func (x *ReadyResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*PlayerInfo) ProtoMessage() {}
+func (*ReadyResponse) ProtoMessage() {}
 
-func (x *PlayerInfo) ProtoReflect() protoreflect.Message {
+func (x *ReadyResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_server_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -224,47 +220,113 @@ func (x *PlayerInfo) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use PlayerInfo.ProtoReflect.Descriptor instead.
-func (*PlayerInfo) Descriptor() ([]byte, []int) {
+// Deprecated: Use ReadyResponse.ProtoReflect.Descriptor instead.
+func (*ReadyResponse) Descriptor() ([]byte, []int) {
 	return file_server_message_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *PlayerInfo) GetUid() string {
+// 用户信息
+type UserInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`                        // 用户ID
+	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`              // 昵称
+	Sex           string                 `protobuf:"bytes,3,opt,name=sex,proto3" json:"sex,omitempty"`                        // 性别
+	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`                    // 邮箱
+	IconUrl       string                 `protobuf:"bytes,5,opt,name=icon_url,json=iconUrl,proto3" json:"icon_url,omitempty"` // 头像
+	RoomId        int64                  `protobuf:"varint,6,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`   // 房间ID
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserInfo) Reset() {
+	*x = UserInfo{}
+	mi := &file_server_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserInfo) ProtoMessage() {}
+
+func (x *UserInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_server_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserInfo.ProtoReflect.Descriptor instead.
+func (*UserInfo) Descriptor() ([]byte, []int) {
+	return file_server_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UserInfo) GetUid() string {
 	if x != nil {
 		return x.Uid
 	}
 	return ""
 }
 
-func (x *PlayerInfo) GetNickname() string {
+func (x *UserInfo) GetNickname() string {
 	if x != nil {
 		return x.Nickname
 	}
 	return ""
 }
 
-func (x *PlayerInfo) GetAvatar() string {
+func (x *UserInfo) GetSex() string {
 	if x != nil {
-		return x.Avatar
+		return x.Sex
 	}
 	return ""
+}
+
+func (x *UserInfo) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *UserInfo) GetIconUrl() string {
+	if x != nil {
+		return x.IconUrl
+	}
+	return ""
+}
+
+func (x *UserInfo) GetRoomId() int64 {
+	if x != nil {
+		return x.RoomId
+	}
+	return 0
 }
 
 // 房间信息
 type RoomInfo struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	RoomId             int64                  `protobuf:"varint,1,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
-	Mode               string                 `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
-	CurrentPlayerCount int32                  `protobuf:"varint,3,opt,name=current_player_count,json=currentPlayerCount,proto3" json:"current_player_count,omitempty"`
-	MaxPlayerCount     int32                  `protobuf:"varint,4,opt,name=max_player_count,json=maxPlayerCount,proto3" json:"max_player_count,omitempty"`
-	State              int32                  `protobuf:"varint,5,opt,name=state,proto3" json:"state,omitempty"`
+	OwnerId            int64                  `protobuf:"varint,2,opt,name=owner_id,json=ownerId,proto3" json:"owner_id,omitempty"`
+	Mode               RoomMode               `protobuf:"varint,3,opt,name=mode,proto3,enum=pb.RoomMode" json:"mode,omitempty"`
+	CurrentPlayerCount int32                  `protobuf:"varint,4,opt,name=current_player_count,json=currentPlayerCount,proto3" json:"current_player_count,omitempty"`
+	MaxPlayerCount     int32                  `protobuf:"varint,5,opt,name=max_player_count,json=maxPlayerCount,proto3" json:"max_player_count,omitempty"`
+	State              int32                  `protobuf:"varint,6,opt,name=state,proto3" json:"state,omitempty"`
+	SeatsInfo          []*SeatInfo            `protobuf:"bytes,7,rep,name=seats_info,json=seatsInfo,proto3" json:"seats_info,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *RoomInfo) Reset() {
 	*x = RoomInfo{}
-	mi := &file_server_message_proto_msgTypes[5]
+	mi := &file_server_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -276,7 +338,7 @@ func (x *RoomInfo) String() string {
 func (*RoomInfo) ProtoMessage() {}
 
 func (x *RoomInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_server_message_proto_msgTypes[5]
+	mi := &file_server_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -289,7 +351,7 @@ func (x *RoomInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomInfo.ProtoReflect.Descriptor instead.
 func (*RoomInfo) Descriptor() ([]byte, []int) {
-	return file_server_message_proto_rawDescGZIP(), []int{5}
+	return file_server_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RoomInfo) GetRoomId() int64 {
@@ -299,11 +361,18 @@ func (x *RoomInfo) GetRoomId() int64 {
 	return 0
 }
 
-func (x *RoomInfo) GetMode() string {
+func (x *RoomInfo) GetOwnerId() int64 {
+	if x != nil {
+		return x.OwnerId
+	}
+	return 0
+}
+
+func (x *RoomInfo) GetMode() RoomMode {
 	if x != nil {
 		return x.Mode
 	}
-	return ""
+	return RoomMode_ROOM_MODE_UNKNOWN
 }
 
 func (x *RoomInfo) GetCurrentPlayerCount() int32 {
@@ -327,30 +396,124 @@ func (x *RoomInfo) GetState() int32 {
 	return 0
 }
 
+func (x *RoomInfo) GetSeatsInfo() []*SeatInfo {
+	if x != nil {
+		return x.SeatsInfo
+	}
+	return nil
+}
+
+type SeatInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	SeatId        int64                  `protobuf:"varint,2,opt,name=seat_id,json=seatId,proto3" json:"seat_id,omitempty"`
+	Nickname      string                 `protobuf:"bytes,3,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	IconUrl       string                 `protobuf:"bytes,4,opt,name=icon_url,json=iconUrl,proto3" json:"icon_url,omitempty"`
+	Ready         bool                   `protobuf:"varint,5,opt,name=ready,proto3" json:"ready,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SeatInfo) Reset() {
+	*x = SeatInfo{}
+	mi := &file_server_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SeatInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SeatInfo) ProtoMessage() {}
+
+func (x *SeatInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_server_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SeatInfo.ProtoReflect.Descriptor instead.
+func (*SeatInfo) Descriptor() ([]byte, []int) {
+	return file_server_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SeatInfo) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *SeatInfo) GetSeatId() int64 {
+	if x != nil {
+		return x.SeatId
+	}
+	return 0
+}
+
+func (x *SeatInfo) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+func (x *SeatInfo) GetIconUrl() string {
+	if x != nil {
+		return x.IconUrl
+	}
+	return ""
+}
+
+func (x *SeatInfo) GetReady() bool {
+	if x != nil {
+		return x.Ready
+	}
+	return false
+}
+
 var File_server_message_proto protoreflect.FileDescriptor
 
 const file_server_message_proto_rawDesc = "" +
 	"\n" +
-	"\x14server_message.proto\x12\x02pb\"D\n" +
-	"\x11LoginGameResponse\x12/\n" +
-	"\vplayer_info\x18\x01 \x01(\v2\x0e.pb.PlayerInfoR\n" +
-	"playerInfo\"?\n" +
+	"\x14server_message.proto\x12\x02pb\x1a\x14client_message.proto\">\n" +
+	"\x11LoginGameResponse\x12)\n" +
+	"\tuser_info\x18\x01 \x01(\v2\f.pb.UserInfoR\buserInfo\"?\n" +
 	"\x12CreateRoomResponse\x12)\n" +
-	"\troom_info\x18\x02 \x01(\v2\f.pb.RoomInfoR\broomInfo\"=\n" +
+	"\troom_info\x18\x01 \x01(\v2\f.pb.RoomInfoR\broomInfo\"=\n" +
 	"\x10JoinRoomResponse\x12)\n" +
 	"\troom_info\x18\x01 \x01(\v2\f.pb.RoomInfoR\broomInfo\"\x12\n" +
-	"\x10ExitRoomResponse\"R\n" +
-	"\n" +
-	"PlayerInfo\x12\x10\n" +
+	"\x10ExitRoomResponse\"\x0f\n" +
+	"\rReadyResponse\"\x94\x01\n" +
+	"\bUserInfo\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1a\n" +
-	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
-	"\x06avatar\x18\x03 \x01(\tR\x06avatar\"\xa9\x01\n" +
+	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x10\n" +
+	"\x03sex\x18\x03 \x01(\tR\x03sex\x12\x14\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email\x12\x19\n" +
+	"\bicon_url\x18\x05 \x01(\tR\aiconUrl\x12\x17\n" +
+	"\aroom_id\x18\x06 \x01(\x03R\x06roomId\"\xff\x01\n" +
 	"\bRoomInfo\x12\x17\n" +
-	"\aroom_id\x18\x01 \x01(\x03R\x06roomId\x12\x12\n" +
-	"\x04mode\x18\x02 \x01(\tR\x04mode\x120\n" +
-	"\x14current_player_count\x18\x03 \x01(\x05R\x12currentPlayerCount\x12(\n" +
-	"\x10max_player_count\x18\x04 \x01(\x05R\x0emaxPlayerCount\x12\x14\n" +
-	"\x05state\x18\x05 \x01(\x05R\x05stateB\x06Z\x04.;pbb\x06proto3"
+	"\aroom_id\x18\x01 \x01(\x03R\x06roomId\x12\x19\n" +
+	"\bowner_id\x18\x02 \x01(\x03R\aownerId\x12 \n" +
+	"\x04mode\x18\x03 \x01(\x0e2\f.pb.RoomModeR\x04mode\x120\n" +
+	"\x14current_player_count\x18\x04 \x01(\x05R\x12currentPlayerCount\x12(\n" +
+	"\x10max_player_count\x18\x05 \x01(\x05R\x0emaxPlayerCount\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\x05R\x05state\x12+\n" +
+	"\n" +
+	"seats_info\x18\a \x03(\v2\f.pb.SeatInfoR\tseatsInfo\"\x89\x01\n" +
+	"\bSeatInfo\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
+	"\aseat_id\x18\x02 \x01(\x03R\x06seatId\x12\x1a\n" +
+	"\bnickname\x18\x03 \x01(\tR\bnickname\x12\x19\n" +
+	"\bicon_url\x18\x04 \x01(\tR\aiconUrl\x12\x14\n" +
+	"\x05ready\x18\x05 \x01(\bR\x05readyB\x06Z\x04.;pbb\x06proto3"
 
 var (
 	file_server_message_proto_rawDescOnce sync.Once
@@ -364,24 +527,29 @@ func file_server_message_proto_rawDescGZIP() []byte {
 	return file_server_message_proto_rawDescData
 }
 
-var file_server_message_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_server_message_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_server_message_proto_goTypes = []any{
 	(*LoginGameResponse)(nil),  // 0: pb.LoginGameResponse
 	(*CreateRoomResponse)(nil), // 1: pb.CreateRoomResponse
 	(*JoinRoomResponse)(nil),   // 2: pb.JoinRoomResponse
 	(*ExitRoomResponse)(nil),   // 3: pb.ExitRoomResponse
-	(*PlayerInfo)(nil),         // 4: pb.PlayerInfo
-	(*RoomInfo)(nil),           // 5: pb.RoomInfo
+	(*ReadyResponse)(nil),      // 4: pb.ReadyResponse
+	(*UserInfo)(nil),           // 5: pb.UserInfo
+	(*RoomInfo)(nil),           // 6: pb.RoomInfo
+	(*SeatInfo)(nil),           // 7: pb.SeatInfo
+	(RoomMode)(0),              // 8: pb.RoomMode
 }
 var file_server_message_proto_depIdxs = []int32{
-	4, // 0: pb.LoginGameResponse.player_info:type_name -> pb.PlayerInfo
-	5, // 1: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
-	5, // 2: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	5, // 0: pb.LoginGameResponse.user_info:type_name -> pb.UserInfo
+	6, // 1: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
+	6, // 2: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
+	8, // 3: pb.RoomInfo.mode:type_name -> pb.RoomMode
+	7, // 4: pb.RoomInfo.seats_info:type_name -> pb.SeatInfo
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_server_message_proto_init() }
@@ -389,13 +557,14 @@ func file_server_message_proto_init() {
 	if File_server_message_proto != nil {
 		return
 	}
+	file_client_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_server_message_proto_rawDesc), len(file_server_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

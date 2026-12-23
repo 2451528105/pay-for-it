@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://biphwcu21fet4"]
+
+[ext_resource type="Script" uid="uid://cmrqfucj3cp1" path="res://scripts/view/register.gd" id="1_ul2ju"]
+[ext_resource type="Texture2D" uid="uid://dumtntcsh3x7t" path="res://images/ui/睁眼-白色.png" id="2_n2w5e"]
+[ext_resource type="Texture2D" uid="uid://c20n6eq2pppni" path="res://images/ui/闭眼-白色.png" id="3_i4ar7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7sfs"]
+bg_color = Color(0.75802386, 0.7190831, 0.614589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6wqx"]
+bg_color = Color(0.3029542, 0.70502424, 0.42834222, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jv4ey"]
+bg_color = Color(0.7731345, 0.6700956, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxuud"]
+bg_color = Color(0, 0.8381623, 0.27196634, 1)
+
+[node name="Register" type="Control" unique_id=263213161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ul2ju")
+
+[node name="Panel" type="Panel" parent="." unique_id=2124123145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b7sfs")
+
+[node name="FormCenter" type="CenterContainer" parent="Panel" unique_id=1318422052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FormColumn" type="VBoxContainer" parent="Panel/FormCenter" unique_id=241806314]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="UidInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=2128654814]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "账号"
+
+[node name="NicknameInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1768260212]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "用户名"
+
+[node name="PasswordInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=496428177]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "密码"
+secret = true
+secret_character = "*"
+
+[node name="ShowButton" type="CheckButton" parent="Panel/FormCenter/FormColumn/PasswordInput" unique_id=1433000796]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 74.0
+offset_top = -21.0
+offset_right = 118.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_icons/checked = ExtResource("2_n2w5e")
+theme_override_icons/unchecked = ExtResource("3_i4ar7")
+
+[node name="PasswordConfirmInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=219080918]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "确认密码"
+secret = true
+secret_character = "*"
+
+[node name="ShowButton" type="CheckButton" parent="Panel/FormCenter/FormColumn/PasswordConfirmInput" unique_id=624457547]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 74.0
+offset_top = -21.0
+offset_right = 118.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_icons/checked = ExtResource("2_n2w5e")
+theme_override_icons/unchecked = ExtResource("3_i4ar7")
+
+[node name="SexInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=990670870]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "性别"
+
+[node name="EmailInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1381138183]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+placeholder_text = "邮箱"
+
+[node name="ButtonRow" type="HBoxContainer" parent="Panel/FormCenter/FormColumn" unique_id=482801827]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="RegisterButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=1646466555]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_m6wqx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jv4ey")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxuud")
+text = "注册"
+
+[node name="ToLoginButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=414816118]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_m6wqx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jv4ey")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxuud")
+text = "去登录"

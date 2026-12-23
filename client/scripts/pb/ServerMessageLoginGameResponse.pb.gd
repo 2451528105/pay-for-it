@@ -8,18 +8,18 @@ extends RefCounted
 # DO NOT EDIT
 
 # Fields
-var _player_info: ServerMessagePlayerInfo = null
+var _user_info: ServerMessageUserInfo = null
 
 # Accessors
 
 
-func new_player_info() -> ServerMessagePlayerInfo:
-	_player_info = ServerMessagePlayerInfo.new()
-	return _player_info
+func new_user_info() -> ServerMessageUserInfo:
+	_user_info = ServerMessageUserInfo.new()
+	return _user_info
 
 
-func get_player_info() -> ServerMessagePlayerInfo:
-	return _player_info
+func get_user_info() -> ServerMessageUserInfo:
+	return _user_info
 
 
 # Serialization
@@ -28,10 +28,10 @@ func get_player_info() -> ServerMessagePlayerInfo:
 func to_bytes() -> PackedByteArray:
 	"""Serialize message to bytes."""
 	var result: PackedByteArray = PackedByteArray()
-	# Field player_info
-	if _player_info != null:
+	# Field user_info
+	if _user_info != null:
 		result.append_array(ProtoCoreUtils.encode_varint(10))
-		var msg_data: PackedByteArray = _player_info.to_bytes()
+		var msg_data: PackedByteArray = _user_info.to_bytes()
 		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
 		result.append_array(msg_data)
 	return result
@@ -54,7 +54,7 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 
 		match field_number:
 			1:
-				# Field player_info
+				# Field user_info
 				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
 						data,
 						offset
@@ -66,8 +66,8 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				if offset + length > data.size():
 					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
 				var msg_data: PackedByteArray = data.slice(offset, offset + length)
-				_player_info = ServerMessagePlayerInfo.new()
-				var msg_result: ProtoCoreUtils.ProtobufError = _player_info.from_bytes(msg_data)
+				_user_info = ServerMessageUserInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = _user_info.from_bytes(msg_data)
 				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 					return msg_result
 				offset += length
@@ -105,10 +105,10 @@ func to_text(indent_level: int = 0) -> String:
 	var result: String = ""
 	var indent: String = "\t".repeat(indent_level)
 
-	# Field player_info
-	if _player_info != null:
-		result += indent + "player_info {\n"
-		result += _player_info.to_text(indent_level + 1)
+	# Field user_info
+	if _user_info != null:
+		result += indent + "user_info {\n"
+		result += _user_info.to_text(indent_level + 1)
 		result += indent + "}\n"
 
 	return result
@@ -137,7 +137,7 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 
 		# Match field name and parse value
 		match field_name:
-			"player_info":
+			"user_info":
 				# Parse colon
 				if pos < text.length() and text[pos] == ":":
 					pos = pos + 1
@@ -163,10 +163,8 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					var msg_text: String = text.substr(msg_start, pos - msg_start)
 					pos = pos + 1  # Skip closing brace
 
-					_player_info = ServerMessagePlayerInfo.new()
-					var parse_result: ProtoCoreUtils.ProtobufError = _player_info.from_text(
-							msg_text
-					)
+					_user_info = ServerMessageUserInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = _user_info.from_text(msg_text)
 					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 						return parse_result
 			_:
@@ -199,7 +197,7 @@ func _to_string() -> String:
 	"""Generate debug string representation."""
 	var parts: Array[String] = []
 
-	if _player_info != null:
-		parts.append("player_info: " + str(_player_info))
+	if _user_info != null:
+		parts.append("user_info: " + str(_user_info))
 
 	return "LoginGameResponse { " + ", ".join(parts) + " }"

@@ -3,7 +3,7 @@ extends Control
 @onready var tip: Label = $Label
 @onready var bar: ProgressBar = $ProgressBar
 
-const NEXT_SCENE := "res://scenes/login.tscn"
+const NEXT_SCENE := ResPath.SCENE_LOGIN
 
 func _ready()->void:
 	bar.min_value=0
