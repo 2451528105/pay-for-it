@@ -21,58 +21,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type RoomMode int32
-
-const (
-	RoomMode_ROOM_MODE_UNKNOWN RoomMode = 0
-	RoomMode_ROOM_MODE_CUSTOM  RoomMode = 1
-	RoomMode_ROOM_MODE_MATCH   RoomMode = 2
-	RoomMode_ROOM_MODE_RANK    RoomMode = 3
-)
-
-// Enum value maps for RoomMode.
-var (
-	RoomMode_name = map[int32]string{
-		0: "ROOM_MODE_UNKNOWN",
-		1: "ROOM_MODE_CUSTOM",
-		2: "ROOM_MODE_MATCH",
-		3: "ROOM_MODE_RANK",
-	}
-	RoomMode_value = map[string]int32{
-		"ROOM_MODE_UNKNOWN": 0,
-		"ROOM_MODE_CUSTOM":  1,
-		"ROOM_MODE_MATCH":   2,
-		"ROOM_MODE_RANK":    3,
-	}
-)
-
-func (x RoomMode) Enum() *RoomMode {
-	p := new(RoomMode)
-	*p = x
-	return p
-}
-
-func (x RoomMode) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (RoomMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_client_message_proto_enumTypes[0].Descriptor()
-}
-
-func (RoomMode) Type() protoreflect.EnumType {
-	return &file_client_message_proto_enumTypes[0]
-}
-
-func (x RoomMode) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use RoomMode.Descriptor instead.
-func (RoomMode) EnumDescriptor() ([]byte, []int) {
-	return file_client_message_proto_rawDescGZIP(), []int{0}
-}
-
 type LoginGameRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -111,7 +59,9 @@ func (*LoginGameRequest) Descriptor() ([]byte, []int) {
 
 type CreateRoomRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Mode          RoomMode               `protobuf:"varint,1,opt,name=mode,proto3,enum=pb.RoomMode" json:"mode,omitempty"`
+	RoomType      string                 `protobuf:"bytes,1,opt,name=room_type,json=roomType,proto3" json:"room_type,omitempty"`
+	GameMode      string                 `protobuf:"bytes,2,opt,name=game_mode,json=gameMode,proto3" json:"game_mode,omitempty"`
+	RoomName      string                 `protobuf:"bytes,3,opt,name=room_name,json=roomName,proto3" json:"room_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -146,11 +96,25 @@ func (*CreateRoomRequest) Descriptor() ([]byte, []int) {
 	return file_client_message_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateRoomRequest) GetMode() RoomMode {
+func (x *CreateRoomRequest) GetRoomType() string {
 	if x != nil {
-		return x.Mode
+		return x.RoomType
 	}
-	return RoomMode_ROOM_MODE_UNKNOWN
+	return ""
+}
+
+func (x *CreateRoomRequest) GetGameMode() string {
+	if x != nil {
+		return x.GameMode
+	}
+	return ""
+}
+
+func (x *CreateRoomRequest) GetRoomName() string {
+	if x != nil {
+		return x.RoomName
+	}
+	return ""
 }
 
 type JoinRoomRequest struct {
@@ -282,19 +246,16 @@ var File_client_message_proto protoreflect.FileDescriptor
 const file_client_message_proto_rawDesc = "" +
 	"\n" +
 	"\x14client_message.proto\x12\x02pb\"\x12\n" +
-	"\x10LoginGameRequest\"5\n" +
-	"\x11CreateRoomRequest\x12 \n" +
-	"\x04mode\x18\x01 \x01(\x0e2\f.pb.RoomModeR\x04mode\"*\n" +
+	"\x10LoginGameRequest\"j\n" +
+	"\x11CreateRoomRequest\x12\x1b\n" +
+	"\troom_type\x18\x01 \x01(\tR\broomType\x12\x1b\n" +
+	"\tgame_mode\x18\x02 \x01(\tR\bgameMode\x12\x1b\n" +
+	"\troom_name\x18\x03 \x01(\tR\broomName\"*\n" +
 	"\x0fJoinRoomRequest\x12\x17\n" +
 	"\aroom_id\x18\x01 \x01(\x03R\x06roomId\"\x11\n" +
 	"\x0fExitRoomRequest\"$\n" +
 	"\fReadyRequest\x12\x14\n" +
-	"\x05ready\x18\x01 \x01(\bR\x05ready*`\n" +
-	"\bRoomMode\x12\x15\n" +
-	"\x11ROOM_MODE_UNKNOWN\x10\x00\x12\x14\n" +
-	"\x10ROOM_MODE_CUSTOM\x10\x01\x12\x13\n" +
-	"\x0fROOM_MODE_MATCH\x10\x02\x12\x12\n" +
-	"\x0eROOM_MODE_RANK\x10\x03B\x06Z\x04.;pbb\x06proto3"
+	"\x05ready\x18\x01 \x01(\bR\x05readyB\x06Z\x04.;pbb\x06proto3"
 
 var (
 	file_client_message_proto_rawDescOnce sync.Once
@@ -308,23 +269,20 @@ func file_client_message_proto_rawDescGZIP() []byte {
 	return file_client_message_proto_rawDescData
 }
 
-var file_client_message_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_client_message_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_client_message_proto_goTypes = []any{
-	(RoomMode)(0),             // 0: pb.RoomMode
-	(*LoginGameRequest)(nil),  // 1: pb.LoginGameRequest
-	(*CreateRoomRequest)(nil), // 2: pb.CreateRoomRequest
-	(*JoinRoomRequest)(nil),   // 3: pb.JoinRoomRequest
-	(*ExitRoomRequest)(nil),   // 4: pb.ExitRoomRequest
-	(*ReadyRequest)(nil),      // 5: pb.ReadyRequest
+	(*LoginGameRequest)(nil),  // 0: pb.LoginGameRequest
+	(*CreateRoomRequest)(nil), // 1: pb.CreateRoomRequest
+	(*JoinRoomRequest)(nil),   // 2: pb.JoinRoomRequest
+	(*ExitRoomRequest)(nil),   // 3: pb.ExitRoomRequest
+	(*ReadyRequest)(nil),      // 4: pb.ReadyRequest
 }
 var file_client_message_proto_depIdxs = []int32{
-	0, // 0: pb.CreateRoomRequest.mode:type_name -> pb.RoomMode
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	0, // [0:0] is the sub-list for method output_type
+	0, // [0:0] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_client_message_proto_init() }
@@ -337,14 +295,13 @@ func file_client_message_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_client_message_proto_rawDesc), len(file_client_message_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      0,
 			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_client_message_proto_goTypes,
 		DependencyIndexes: file_client_message_proto_depIdxs,
-		EnumInfos:         file_client_message_proto_enumTypes,
 		MessageInfos:      file_client_message_proto_msgTypes,
 	}.Build()
 	File_client_message_proto = out.File

@@ -9,7 +9,7 @@ func _ready()->void:
 	join_button.pressed.connect(_on_join_room)
 	
 func _on_create_room()->void:
-	pass
+	RoomManager.create_room()
 
 func _on_join_room()->void:
 	pass

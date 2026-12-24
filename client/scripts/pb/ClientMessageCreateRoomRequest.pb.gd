@@ -8,50 +8,35 @@ extends RefCounted
 # DO NOT EDIT
 
 # Fields
-var _mode: ClientMessageRoomMode.RoomMode = 0 as ClientMessageRoomMode.RoomMode
+var _room_type: String = ""
+var _game_mode: String = ""
+var _room_name: String = ""
 
 # Accessors
 
 
-func set_mode(value: ClientMessageRoomMode.RoomMode) -> void:
-	_mode = value
+func set_room_type(value: String) -> void:
+	_room_type = value
 
 
-func get_mode() -> ClientMessageRoomMode.RoomMode:
-	return _mode
+func get_room_type() -> String:
+	return _room_type
 
 
-# Enum name lookup helpers
+func set_game_mode(value: String) -> void:
+	_game_mode = value
 
 
-func _get_enum_name_mode(value: int) -> String:
-	"""Get enum name for mode value."""
-	match value:
-		ClientMessageRoomMode.RoomMode.ROOM_MODE_UNKNOWN:
-			return "ROOM_MODE_UNKNOWN"
-		ClientMessageRoomMode.RoomMode.ROOM_MODE_CUSTOM:
-			return "ROOM_MODE_CUSTOM"
-		ClientMessageRoomMode.RoomMode.ROOM_MODE_MATCH:
-			return "ROOM_MODE_MATCH"
-		ClientMessageRoomMode.RoomMode.ROOM_MODE_RANK:
-			return "ROOM_MODE_RANK"
-		_:
-			return str(value)
+func get_game_mode() -> String:
+	return _game_mode
 
 
-func _parse_enum_value_mode(name: String) -> int:
-	"""Parse enum value from name for mode."""
-	match name:
-		"ROOM_MODE_UNKNOWN":
-			return ClientMessageRoomMode.RoomMode.ROOM_MODE_UNKNOWN
-		"ROOM_MODE_CUSTOM":
-			return ClientMessageRoomMode.RoomMode.ROOM_MODE_CUSTOM
-		"ROOM_MODE_MATCH":
-			return ClientMessageRoomMode.RoomMode.ROOM_MODE_MATCH
-		"ROOM_MODE_RANK":
-			return ClientMessageRoomMode.RoomMode.ROOM_MODE_RANK
-		_:
-			return 0
+func set_room_name(value: String) -> void:
+	_room_name = value
+
+
+func get_room_name() -> String:
+	return _room_name
 
 
 # Serialization
@@ -60,10 +45,24 @@ func _parse_enum_value_mode(name: String) -> int:
 func to_bytes() -> PackedByteArray:
 	"""Serialize message to bytes."""
 	var result: PackedByteArray = PackedByteArray()
-	# Field mode
-	if _mode != 0:
-		result.append_array(ProtoCoreUtils.encode_varint(8))
-		result.append_array(ProtoCoreUtils.encode_varint(_mode))
+	# Field room_type
+	if _room_type != "":
+		result.append_array(ProtoCoreUtils.encode_varint(10))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_room_type)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field game_mode
+	if _game_mode != "":
+		result.append_array(ProtoCoreUtils.encode_varint(18))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_game_mode)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field room_name
+	if _room_name != "":
+		result.append_array(ProtoCoreUtils.encode_varint(26))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_room_name)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
 	return result
 
 
@@ -84,12 +83,47 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 
 		match field_number:
 			1:
-				# Field mode
-				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
-				if result["size"] == -1:
-					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
-				_mode = result["value"] as ClientMessageRoomMode.RoomMode
-				offset += result["size"]
+				# Field room_type
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_room_type = ProtoCoreUtils.decode_string(data, offset, length)
+				offset += length
+			2:
+				# Field game_mode
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_game_mode = ProtoCoreUtils.decode_string(data, offset, length)
+				offset += length
+			3:
+				# Field room_name
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_room_name = ProtoCoreUtils.decode_string(data, offset, length)
+				offset += length
 			_:
 				# Skip unknown field
 				match wire_type:
@@ -124,9 +158,23 @@ func to_text(indent_level: int = 0) -> String:
 	var result: String = ""
 	var indent: String = "\t".repeat(indent_level)
 
-	# Field mode
-	if _mode != 0:
-		result += indent + "mode: " + _get_enum_name_mode(_mode) + "\n"
+	# Field room_type
+	if _room_type != "":
+		result += indent + 'room_type: "' + ProtoCoreUtils.escape_string_text_format(
+				_room_type
+		) + '"\n'
+
+	# Field game_mode
+	if _game_mode != "":
+		result += indent + 'game_mode: "' + ProtoCoreUtils.escape_string_text_format(
+				_game_mode
+		) + '"\n'
+
+	# Field room_name
+	if _room_name != "":
+		result += indent + 'room_name: "' + ProtoCoreUtils.escape_string_text_format(
+				_room_name
+		) + '"\n'
 
 	return result
 
@@ -154,34 +202,48 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 
 		# Match field name and parse value
 		match field_name:
-			"mode":
+			"room_type":
 				# Parse colon
 				if pos < text.length() and text[pos] == ":":
 					pos = pos + 1
 				pos = ProtoCoreUtils.skip_whitespace(text, pos)
 
-				# Parse enum value (name or number)
-				if pos < text.length() and not text[pos].is_valid_int() and text[pos] != "-":
-					# Parse as identifier (enum name)
-					var enum_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_identifier(
-							text,
-							pos
-					)
-					if "error" not in enum_result:
-						var enum_name: String = enum_result["value"]
-						var enum_value: int = _parse_enum_value_mode(enum_name)
-						_mode = enum_value as ClientMessageRoomMode.RoomMode
-						pos = enum_result["pos"]
-				else:
-					# Parse as number
-					var enum_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
-							text,
-							pos
-					)
-					if enum_result.has_error():
-						return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
-					_mode = enum_result.int_value as ClientMessageRoomMode.RoomMode
-					pos = enum_result.pos
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_room_type = str_result["value"]
+				pos = str_result["pos"]
+			"game_mode":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_game_mode = str_result["value"]
+				pos = str_result["pos"]
+			"room_name":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_room_name = str_result["value"]
+				pos = str_result["pos"]
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -212,7 +274,11 @@ func _to_string() -> String:
 	"""Generate debug string representation."""
 	var parts: Array[String] = []
 
-	if _mode != 0:
-		parts.append("mode: " + str(_mode))
+	if _room_type != "":
+		parts.append("room_type: " + str(_room_type))
+	if _game_mode != "":
+		parts.append("game_mode: " + str(_game_mode))
+	if _room_name != "":
+		parts.append("room_name: " + str(_room_name))
 
 	return "CreateRoomRequest { " + ", ".join(parts) + " }"

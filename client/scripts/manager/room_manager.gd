@@ -4,9 +4,9 @@ extends Node
 var seats: Array[SeatData] = []
 func create_room()->void:
 	var req := ClientMessageCreateRoomRequest.new()
-	req.set_mode(ClientMessageRoomMode.RoomMode.ROOM_MODE_CUSTOM)
+	req.set_game_mode(GameConfig.game_mode_four)
+	req.set_room_type(GameConfig.room_type_custom)
 	Network.send_ws_request(WsRoute.CREATE_ROOM,req.to_bytes())
-
 
 func send_ready(is_ready:bool)->void:
 	var req := ClientMessageReadyRequest.new()
@@ -24,7 +24,7 @@ func apply_info(info:ServerMessageRoomInfo)->void:
 		if seat_id<0 or seat_id>=seats.size():
 			continue
 		var data :=seats[seat_id]
-		data.uid = seat_info.get_user_id()
+		data.uid = seat_info.get_uid()
 		data.nickname = seat_info.get_nickname()
 		data.icon_url = seat_info.get_icon_url()
 		data.ready = seat_info.get_ready()

@@ -8,21 +8,23 @@ extends RefCounted
 # DO NOT EDIT
 
 # Fields
-var _user_id: String = ""
+var _uid: String = ""
 var _seat_id: int = 0
 var _nickname: String = ""
 var _icon_url: String = ""
 var _ready: bool = false
+var _status: String = ""
+var _bussiness: ServerMessageSeatBusinessInfo = null
 
 # Accessors
 
 
-func set_user_id(value: String) -> void:
-	_user_id = value
+func set_uid(value: String) -> void:
+	_uid = value
 
 
-func get_user_id() -> String:
-	return _user_id
+func get_uid() -> String:
+	return _uid
 
 
 func set_seat_id(value: int) -> void:
@@ -57,16 +59,33 @@ func get_ready() -> bool:
 	return _ready
 
 
+func set_status(value: String) -> void:
+	_status = value
+
+
+func get_status() -> String:
+	return _status
+
+
+func new_bussiness() -> ServerMessageSeatBusinessInfo:
+	_bussiness = ServerMessageSeatBusinessInfo.new()
+	return _bussiness
+
+
+func get_bussiness() -> ServerMessageSeatBusinessInfo:
+	return _bussiness
+
+
 # Serialization
 
 
 func to_bytes() -> PackedByteArray:
 	"""Serialize message to bytes."""
 	var result: PackedByteArray = PackedByteArray()
-	# Field user_id
-	if _user_id != "":
+	# Field uid
+	if _uid != "":
 		result.append_array(ProtoCoreUtils.encode_varint(10))
-		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_user_id)
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_uid)
 		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
 		result.append_array(str_data)
 	# Field seat_id
@@ -89,6 +108,18 @@ func to_bytes() -> PackedByteArray:
 	if _ready != false:
 		result.append_array(ProtoCoreUtils.encode_varint(40))
 		result.append_array(ProtoCoreUtils.encode_varint(_ready))
+	# Field status
+	if _status != "":
+		result.append_array(ProtoCoreUtils.encode_varint(50))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(_status)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field bussiness
+	if _bussiness != null:
+		result.append_array(ProtoCoreUtils.encode_varint(58))
+		var msg_data: PackedByteArray = _bussiness.to_bytes()
+		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
+		result.append_array(msg_data)
 	return result
 
 
@@ -109,7 +140,7 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 
 		match field_number:
 			1:
-				# Field user_id
+				# Field uid
 				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
 						data,
 						offset
@@ -120,7 +151,7 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				var length: int = length_result["value"]
 				if offset + length > data.size():
 					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
-				_user_id = ProtoCoreUtils.decode_string(data, offset, length)
+				_uid = ProtoCoreUtils.decode_string(data, offset, length)
 				offset += length
 			2:
 				# Field seat_id
@@ -164,6 +195,38 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
 				_ready = result["value"] != 0
 				offset += result["size"]
+			6:
+				# Field status
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_status = ProtoCoreUtils.decode_string(data, offset, length)
+				offset += length
+			7:
+				# Field bussiness
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				var msg_data: PackedByteArray = data.slice(offset, offset + length)
+				_bussiness = ServerMessageSeatBusinessInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = _bussiness.from_bytes(msg_data)
+				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+					return msg_result
+				offset += length
 			_:
 				# Skip unknown field
 				match wire_type:
@@ -198,9 +261,9 @@ func to_text(indent_level: int = 0) -> String:
 	var result: String = ""
 	var indent: String = "\t".repeat(indent_level)
 
-	# Field user_id
-	if _user_id != "":
-		result += indent + 'user_id: "' + ProtoCoreUtils.escape_string_text_format(_user_id) + '"\n'
+	# Field uid
+	if _uid != "":
+		result += indent + 'uid: "' + ProtoCoreUtils.escape_string_text_format(_uid) + '"\n'
 
 	# Field seat_id
 	if _seat_id != 0:
@@ -221,6 +284,16 @@ func to_text(indent_level: int = 0) -> String:
 	# Field ready
 	if _ready:
 		result += indent + "ready: " + str(_ready).to_lower() + "\n"
+
+	# Field status
+	if _status != "":
+		result += indent + 'status: "' + ProtoCoreUtils.escape_string_text_format(_status) + '"\n'
+
+	# Field bussiness
+	if _bussiness != null:
+		result += indent + "bussiness {\n"
+		result += _bussiness.to_text(indent_level + 1)
+		result += indent + "}\n"
 
 	return result
 
@@ -248,7 +321,7 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 
 		# Match field name and parse value
 		match field_name:
-			"user_id":
+			"uid":
 				# Parse colon
 				if pos < text.length() and text[pos] == ":":
 					pos = pos + 1
@@ -260,7 +333,7 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 				)
 				if "error" in str_result:
 					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
-				_user_id = str_result["value"]
+				_uid = str_result["value"]
 				pos = str_result["pos"]
 			"seat_id":
 				# Parse colon
@@ -318,6 +391,50 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
 				_ready = id_result["value"] == "true"
 				pos = id_result["pos"]
+			"status":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_status = str_result["value"]
+				pos = str_result["pos"]
+			"bussiness":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				# Parse message
+				if pos < text.length() and text[pos] == "{":
+					pos = pos + 1  # Skip opening brace
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+					# Extract message body
+					var msg_start: int = pos
+					var depth: int = 1
+					while pos < text.length() and depth > 0:
+						if text[pos] == "{":
+							depth = depth + 1
+						elif text[pos] == "}":
+							depth = depth - 1
+							if depth == 0:
+								break
+						pos = pos + 1
+
+					var msg_text: String = text.substr(msg_start, pos - msg_start)
+					pos = pos + 1  # Skip closing brace
+
+					_bussiness = ServerMessageSeatBusinessInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = _bussiness.from_text(msg_text)
+					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+						return parse_result
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -348,8 +465,8 @@ func _to_string() -> String:
 	"""Generate debug string representation."""
 	var parts: Array[String] = []
 
-	if _user_id != "":
-		parts.append("user_id: " + str(_user_id))
+	if _uid != "":
+		parts.append("uid: " + str(_uid))
 	if _seat_id != 0:
 		parts.append("seat_id: " + str(_seat_id))
 	if _nickname != "":
@@ -358,5 +475,9 @@ func _to_string() -> String:
 		parts.append("icon_url: " + str(_icon_url))
 	if _ready != false:
 		parts.append("ready: " + str(_ready))
+	if _status != "":
+		parts.append("status: " + str(_status))
+	if _bussiness != null:
+		parts.append("bussiness: " + str(_bussiness))
 
 	return "SeatInfo { " + ", ".join(parts) + " }"

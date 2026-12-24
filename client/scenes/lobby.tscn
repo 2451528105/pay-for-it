@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c26ngiluar30p"]
 
+[ext_resource type="Script" uid="uid://dn2ncavkvynre" path="res://scripts/view/lobby.gd" id="1_o1atq"]
+
 [node name="Lobby" type="Control" unique_id=1367832513]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_o1atq")
 
 [node name="Panel" type="Panel" parent="." unique_id=511506975]
 layout_mode = 1

@@ -3,8 +3,6 @@ package pb;
 
 option go_package = ".;pb";
 
-import "client_message.proto";
-
 message LoginGameResponse {
     UserInfo user_info = 1;   // 用户信息
 }
@@ -35,18 +33,29 @@ message UserInfo {
 // 房间信息
 message RoomInfo {
     int64 room_id = 1;
-    int64 owner_id = 2;
-    RoomMode mode = 3;
-    int32 current_player_count = 4;
-    int32 max_player_count = 5;
-    int32 state = 6;
+    string name = 2;
+    string owner_id = 3;
+    string room_type = 4;
+    string game_mode = 5;
+    string state = 6;
     repeated SeatInfo seats_info = 7;
+    RoomBusinessInfo bussiness = 8;
 }
-
+// 座位信息
 message SeatInfo {
-    string user_id = 1;
-    int64 seat_id = 2;
+    string uid = 1;
+    int32 seat_id = 2;
     string nickname = 3;
     string icon_url = 4;
     bool ready = 5;
+    string status = 6;
+    SeatBusinessInfo bussiness = 7;
+}
+// 座位业务信息
+message SeatBusinessInfo {
+   
+}
+// 房间业务信息
+message RoomBusinessInfo {
+   
 }

@@ -1,11 +1,17 @@
 package model
 
+import "server/pkg/consts"
+
 type Room struct {
-	ID     int64
-	UIDs   []string
-	Seats  []*SeatInfo
-	Global *RoomGlobalInfo
+	ID        int64             `gorm:"primaryKey" json:"id" redis:"id"`      // 房间ID
+	Name      string            `json:"name" redis:"name"`                    // 房间名称
+	OwnerID   string            `json:"owner_id" redis:"owner_id"`            // 房主ID
+	RoomType  consts.RoomType   `json:"room_type" redis:"room_type"`          // 房间类型
+	GameMode  consts.GameMode   `json:"game_mode" redis:"game_mode"`          // 游戏模式
+	Status    consts.RoomStatus `json:"status" redis:"status"`                // 房间状态
+	Seats     []*SeatInfo       `gorm:"-" json:"seats" redis:"seats"`         // 座位信息
+	Bussiness *RoomBusiness     `gorm:"-" json:"bussiness" redis:"bussiness"` // 房间业务信息
 }
 
-type RoomGlobalInfo struct {
+type RoomBusiness struct {
 }
