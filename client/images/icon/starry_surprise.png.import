@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rprirvb7ynnw"
-path="res://.godot/imported/犯困.png-92ef4823a044713953edef1304dab09e.ctex"
+uid="uid://bp6584fajiyc5"
+path="res://.godot/imported/starry_surprise.png-e8839e515001c459ef80a1ba2453e605.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icon/犯困.png"
-dest_files=["res://.godot/imported/犯困.png-92ef4823a044713953edef1304dab09e.ctex"]
+source_file="res://images/icon/starry_surprise.png"
+dest_files=["res://.godot/imported/starry_surprise.png-e8839e515001c459ef80a1ba2453e605.ctex"]
 
 [params]
 

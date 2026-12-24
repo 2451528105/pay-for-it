@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw7484wdg43bc"
-path="res://.godot/imported/抱臂嘟嘴.png-d630776caa32a242d91d13271349782c.ctex"
+uid="uid://bnwh12d31tjhu"
+path="res://.godot/imported/peace_wink.png-38c53cc137090ee515cdb5651bdb57b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icon/抱臂嘟嘴.png"
-dest_files=["res://.godot/imported/抱臂嘟嘴.png-d630776caa32a242d91d13271349782c.ctex"]
+source_file="res://images/icon/peace_wink.png"
+dest_files=["res://.godot/imported/peace_wink.png-38c53cc137090ee515cdb5651bdb57b5.ctex"]
 
 [params]
 

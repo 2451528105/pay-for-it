@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnwh12d31tjhu"
-path="res://.godot/imported/比耶眨眼.png-c17b47676dafe47d7344659f49357ce9.ctex"
+uid="uid://rprirvb7ynnw"
+path="res://.godot/imported/sleepy.png-fe9bbd92b1319a414781b50a88e7cb61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icon/比耶眨眼.png"
-dest_files=["res://.godot/imported/比耶眨眼.png-c17b47676dafe47d7344659f49357ce9.ctex"]
+source_file="res://images/icon/sleepy.png"
+dest_files=["res://.godot/imported/sleepy.png-fe9bbd92b1319a414781b50a88e7cb61.ctex"]
 
 [params]
 

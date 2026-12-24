@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0wmg3lbw28i3"
-path="res://.godot/imported/公园挥手.png-3747362e371c93f92f76460dd6750c0b.ctex"
+uid="uid://bw7484wdg43bc"
+path="res://.godot/imported/pout.png-58004fc97bbd81ade4a96f95fe87a356.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icon/公园挥手.png"
-dest_files=["res://.godot/imported/公园挥手.png-3747362e371c93f92f76460dd6750c0b.ctex"]
+source_file="res://images/icon/pout.png"
+dest_files=["res://.godot/imported/pout.png-58004fc97bbd81ade4a96f95fe87a356.ctex"]
 
 [params]
 

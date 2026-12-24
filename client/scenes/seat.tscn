@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cr1jd2ecbwymf"]
 
 [ext_resource type="Texture2D" uid="uid://1rfil10ywnd0" path="res://images/ui/seat_panel.png" id="1_5cj7i"]
-[ext_resource type="Texture2D" uid="uid://26wcm7gghibh" path="res://images/icon/雪天红围巾.png" id="1_lxikd"]
+[ext_resource type="Texture2D" uid="uid://26wcm7gghibh" path="res://images/icon/snow_scarf.png" id="1_lxikd"]
 [ext_resource type="Texture2D" uid="uid://d27pikldme6m" path="res://images/ui/头像框3.0.png" id="2_5cj7i"]
 [ext_resource type="Script" uid="uid://6ti7na0dv8cv" path="res://scripts/view/seat.gd" id="2_o00uj"]
 [ext_resource type="Texture2D" uid="uid://dtfj0ksr4jjt7" path="res://images/ui/ready.png" id="3_o00uj"]

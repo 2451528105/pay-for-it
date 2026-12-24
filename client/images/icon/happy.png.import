@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp6584fajiyc5"
-path="res://.godot/imported/星空惊讶.png-5941e38aa5d257c519529d1b9f49424a.ctex"
+uid="uid://dv1q6vyeynal5"
+path="res://.godot/imported/happy.png-eb96cb746320305331bbc07776fcef47.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/icon/星空惊讶.png"
-dest_files=["res://.godot/imported/星空惊讶.png-5941e38aa5d257c519529d1b9f49424a.ctex"]
+source_file="res://images/icon/happy.png"
+dest_files=["res://.godot/imported/happy.png-eb96cb746320305331bbc07776fcef47.ctex"]
 
 [params]
 

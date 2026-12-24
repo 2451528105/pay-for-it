@@ -39,7 +39,7 @@ func info_set(b:bool,s:SeatData)->void:
 		if s.icon_url.is_empty():
 			icon.texture=null
 		else:
-			icon.texture = load(s.icon_url) as Texture
+			icon.texture = IconUtil.ICON_RES.get(s.icon_url) as Texture
 	else:
 		icon.modulate.a=0
 		icon.texture=null

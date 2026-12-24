@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cmrqfucj3cp1" path="res://scripts/view/register.gd" id="1_ul2ju"]
 [ext_resource type="Texture2D" uid="uid://dumtntcsh3x7t" path="res://images/ui/睁眼-白色.png" id="2_n2w5e"]
 [ext_resource type="Texture2D" uid="uid://c20n6eq2pppni" path="res://images/ui/闭眼-白色.png" id="3_i4ar7"]
+[ext_resource type="Texture2D" uid="uid://crx1teewhmpmu" path="res://images/icon/dazed.png" id="4_i4ar7"]
+[ext_resource type="Texture2D" uid="uid://d27pikldme6m" path="res://images/ui/头像框3.0.png" id="5_b7sfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7sfs"]
 bg_color = Color(0.75802386, 0.7190831, 0.614589, 1)
@@ -34,36 +36,39 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_b7sfs")
 
-[node name="FormCenter" type="CenterContainer" parent="Panel" unique_id=1318422052]
+[node name="FormRow" type="HBoxContainer" parent="Panel" unique_id=1453993344]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 200
+alignment = 1
 
-[node name="FormColumn" type="VBoxContainer" parent="Panel/FormCenter" unique_id=241806314]
+[node name="UserBase" type="VBoxContainer" parent="Panel/FormRow" unique_id=241806314]
 layout_mode = 2
 theme_override_constants/separation = 30
+alignment = 1
 
-[node name="UidInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=2128654814]
+[node name="UidInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=2128654814]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "账号"
 
-[node name="NicknameInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1768260212]
+[node name="NicknameInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=1768260212]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "用户名"
 
-[node name="PasswordInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=496428177]
+[node name="PasswordInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=496428177]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "密码"
 secret = true
 secret_character = "*"
 
-[node name="ShowButton" type="CheckButton" parent="Panel/FormCenter/FormColumn/PasswordInput" unique_id=1433000796]
+[node name="ShowButton" type="CheckButton" parent="Panel/FormRow/UserBase/PasswordInput" unique_id=1433000796]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -79,14 +84,14 @@ grow_vertical = 2
 theme_override_icons/checked = ExtResource("2_n2w5e")
 theme_override_icons/unchecked = ExtResource("3_i4ar7")
 
-[node name="PasswordConfirmInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=219080918]
+[node name="PasswordConfirmInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=219080918]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "确认密码"
 secret = true
 secret_character = "*"
 
-[node name="ShowButton" type="CheckButton" parent="Panel/FormCenter/FormColumn/PasswordConfirmInput" unique_id=624457547]
+[node name="ShowButton" type="CheckButton" parent="Panel/FormRow/UserBase/PasswordConfirmInput" unique_id=624457547]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -102,22 +107,22 @@ grow_vertical = 2
 theme_override_icons/checked = ExtResource("2_n2w5e")
 theme_override_icons/unchecked = ExtResource("3_i4ar7")
 
-[node name="SexInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=990670870]
+[node name="SexInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=990670870]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "性别"
 
-[node name="EmailInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=1381138183]
+[node name="EmailInput" type="LineEdit" parent="Panel/FormRow/UserBase" unique_id=1381138183]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
 placeholder_text = "邮箱"
 
-[node name="ButtonRow" type="HBoxContainer" parent="Panel/FormCenter/FormColumn" unique_id=482801827]
+[node name="ButtonRow" type="HBoxContainer" parent="Panel/FormRow/UserBase" unique_id=482801827]
 layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="RegisterButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=1646466555]
+[node name="RegisterButton" type="Button" parent="Panel/FormRow/UserBase/ButtonRow" unique_id=1646466555]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_m6wqx")
@@ -125,10 +130,209 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_jv4ey")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mxuud")
 text = "注册"
 
-[node name="ToLoginButton" type="Button" parent="Panel/FormCenter/FormColumn/ButtonRow" unique_id=414816118]
+[node name="ToLoginButton" type="Button" parent="Panel/FormRow/UserBase/ButtonRow" unique_id=414816118]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_m6wqx")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jv4ey")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mxuud")
 text = "去登录"
+
+[node name="IconChoice" type="VBoxContainer" parent="Panel/FormRow" unique_id=1395510569]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ChoiceTip" type="Label" parent="Panel/FormRow/IconChoice" unique_id=1026670612]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "请选择你的头像"
+horizontal_alignment = 1
+
+[node name="IconList" type="GridContainer" parent="Panel/FormRow/IconChoice" unique_id=1165559866]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+columns = 3
+
+[node name="Icon_0" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=1821663351]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_0" unique_id=1793855286]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_1" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=1648143548]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_1" unique_id=685961101]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_2" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=2025204411]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_2" unique_id=876808737]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_3" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=15811860]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_3" unique_id=1915508371]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_4" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=554034570]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_4" unique_id=1507504826]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_5" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=381507175]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_5" unique_id=1176544397]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_6" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=1977218708]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_6" unique_id=1258664270]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_7" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=1036023769]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_7" unique_id=722212499]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
+
+[node name="Icon_8" type="TextureButton" parent="Panel/FormRow/IconChoice/IconList" unique_id=1794778255]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+texture_normal = ExtResource("4_i4ar7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Panel/FormRow/IconChoice/IconList/Icon_8" unique_id=1901949262]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b7sfs")
+expand_mode = 1
