@@ -21,4 +21,6 @@ message ExitRoomRequest {
 
 message ReadyRequest {
     bool ready = 1;
+    int32 seat_id = 2;
+    int64 room_id = 3;
 }

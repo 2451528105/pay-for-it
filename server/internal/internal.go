@@ -16,6 +16,7 @@ func Start(startAt time.Time) error {
 	g.RegisterWsRoute(consts.CREATE_ROOM, game.Handler(ws.CreateRoom))
 	g.RegisterWsRoute(consts.JOIN_ROOM, game.Handler(ws.JoinRoom))
 	g.RegisterWsRoute(consts.EXIT_ROOM, game.Handler(ws.ExitRoom))
+	g.RegisterWsRoute(consts.READY, game.Handler(ws.ReadyGame))
 
 	//启动游戏实例
 	if err := g.Start(); err != nil {

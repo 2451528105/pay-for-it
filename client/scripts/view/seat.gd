@@ -3,33 +3,37 @@ extends Control
 
 var ready_to_play :=false
 var is_self := false
-var ready_color := "83ff81"
-var unready_color := "ffffff33"
-var self_unready_color := "ffb69163"
+var ready_color := Color("6ed454")
+var unready_color := Color("ffffff")
+var self_unready_color := Color("ff6668")
+var panel_style_box_flat:StyleBoxFlat
 @onready var panel: Panel = $Panel
 @onready var icon: TextureRect = $PlayerRow/Icon
 @onready var icon_frame: TextureRect = $PlayerRow/Icon/Frame
 @onready var nickname: Label = $PlayerRow/Nickname
 @onready var ready_icon: TextureRect = $PlayerRow/Ready
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ready_icon.modulate.a=0.0
 	is_self = false
 	ready_to_play =false
-	panel.self_modulate = Color(unready_color)
-
+	panel_style_box_flat = panel.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	_set_panel_color(unready_color)
 	
 func ready_set(r:bool)->void:
 	ready_to_play = r
 	ready_icon.modulate.a = 1.0 if ready_to_play else 0.0
-	var c := ""
-	c=self_unready_color if is_self else unready_color
-	panel.self_modulate = Color(ready_color)if ready_to_play else Color(c)
+	var unready_c := self_unready_color if is_self else unready_color
+	var final_c := ready_color if ready_to_play else unready_c
+	_set_panel_color(final_c)
 	
 func self_set(b:bool)->void:
 	is_self = b
-	if !ready_to_play:
-		panel.self_modulate=Color(self_unready_color) if is_self else Color(unready_color)
+	var c := self_unready_color if is_self else unready_color
+	if ready_to_play:
+		c = ready_color
+	_set_panel_color(c)	
 
 func info_set(b:bool,s:SeatData)->void:
 	if b :
@@ -47,7 +51,7 @@ func info_set(b:bool,s:SeatData)->void:
 		nickname.text=""
 
 func apply_data(data:SeatData)->void:
-	if not data.occupied:
+	if data.is_empty():
 		_init_seat()
 	else:
 		ready_set(data.ready)
@@ -59,4 +63,6 @@ func _init_seat()->void:
 	self_set(false)
 	info_set(false,null)
 	
-	
+func _set_panel_color(color:Color)->void:
+	panel_style_box_flat.border_color = color
+	panel.add_theme_stylebox_override("panel",panel_style_box_flat)

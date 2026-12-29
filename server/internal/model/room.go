@@ -15,3 +15,22 @@ type Room struct {
 
 type RoomBusiness struct {
 }
+
+func (r *Room) GetSeatByUID(uid string) *SeatInfo {
+	for _, s := range r.Seats {
+		if s.UID == uid {
+			return s
+		}
+	}
+	return nil
+}
+
+func (r *Room) GetUserCount() int {
+	count := 0
+	for _, s := range r.Seats {
+		if s.UID != "" {
+			count++
+		}
+	}
+	return count
+}

@@ -18,6 +18,7 @@ const game_mode_three := "THREE" #三人模式
 const game_mode_four := "FOUR" #四人模式
 
 # 座位状态
+const seat_status_empty := "EMPTY" #在座位上
 const seat_status_on := "ON" #在座位上
 const seat_status_exit := "EXIT" #退出座位
 const seat_status_escape := "ESCAPE" #逃跑

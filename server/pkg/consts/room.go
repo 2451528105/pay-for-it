@@ -16,9 +16,22 @@ const (
 	GameMode_Four   GameMode = "FOUR"   //4人局
 )
 
+func (gm *GameMode) GetMaxSeats() int {
+	switch *gm {
+	case GameMode_Battle:
+		return 2
+	case GameMode_Three:
+		return 3
+	case GameMode_Four:
+		return 4
+	}
+	return 0
+}
+
 type SeatStatus string
 
 const (
+	SeatStatus_Empty  SeatStatus = "EMPTY"  //空座位
 	SeatStatus_On     SeatStatus = "ON"     //在座位上
 	SeatStatus_Exit   SeatStatus = "EXIT"   //退出座位
 	SeatStatus_Escape SeatStatus = "ESCAPE" //逃跑

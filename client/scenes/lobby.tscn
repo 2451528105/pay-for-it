@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dn2ncavkvynre" path="res://scripts/view/lobby.gd" id="1_o1atq"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1atq"]
+bg_color = Color(0.26293245, 0.26293248, 0.26293233, 1)
+
 [node name="Lobby" type="Control" unique_id=1367832513]
 layout_mode = 3
 anchors_preset = 15
@@ -36,6 +39,13 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 60
 text = "创建房间"
+
+[node name="RoomIdInput" type="LineEdit" parent="Panel/FormCenter/FormColumn" unique_id=45106529]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1atq")
+placeholder_text = "请输入房间号..."
+alignment = 1
 
 [node name="JoinButton" type="Button" parent="Panel/FormCenter/FormColumn" unique_id=1371043614]
 custom_minimum_size = Vector2(300, 100)

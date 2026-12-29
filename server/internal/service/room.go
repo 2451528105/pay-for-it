@@ -38,15 +38,30 @@ func saveRoomToHot(room *model.Room) error {
 	return nil
 }
 
+func dismissRoomInHot(roomID int64) error {
+	if err := svc.rds.Del(svc.ctx, fmt.Sprintf(consts.KeyFormatRoom, roomID)).Err(); err != nil {
+		return fmt.Errorf("dismiss room in redis error: %w", err)
+	}
+	return nil
+}
+
 func CreateRoom(uid string, roomType consts.RoomType, mode consts.GameMode, name string) (*model.Room, error) {
+	maxSeats := mode.GetMaxSeats()
 	room := &model.Room{
 		OwnerID:   uid,
 		RoomType:  roomType,
 		GameMode:  mode,
 		Name:      name,
-		Seats:     make([]*model.SeatInfo, 0),
+		Seats:     make([]*model.SeatInfo, 0, maxSeats),
 		Bussiness: &model.RoomBusiness{},
 		Status:    consts.RoomStatus_Waiting,
+	}
+	for i := range maxSeats {
+		room.Seats = append(room.Seats, &model.SeatInfo{
+			SeatID:    int32(i),
+			Status:    consts.SeatStatus_Empty,
+			Bussiness: &model.SeatBussiness{},
+		})
 	}
 
 	host, err := getUserFromHot(uid)
@@ -56,16 +71,11 @@ func CreateRoom(uid string, roomType consts.RoomType, mode consts.GameMode, name
 	if room.Name == "" {
 		room.Name = fmt.Sprintf("玩家%s的房间", host.Nickname)
 	}
-	hostSeatInfo := model.SeatInfo{
-		UID:       host.UID,
-		SeatID:    0,
-		Nickname:  host.Nickname,
-		IconURL:   host.IconURL,
-		Ready:     false,
-		Status:    consts.SeatStatus_On,
-		Bussiness: &model.SeatBussiness{},
-	}
-	room.Seats = append(room.Seats, &hostSeatInfo)
+	room.Seats[0].UID = host.UID
+	room.Seats[0].Status = consts.SeatStatus_On
+	room.Seats[0].Nickname = host.Nickname
+	room.Seats[0].IconURL = host.IconURL
+
 	if err := svc.db.Create(room).Error; err != nil {
 		return nil, err
 	}
@@ -74,6 +84,131 @@ func CreateRoom(uid string, roomType consts.RoomType, mode consts.GameMode, name
 	}
 	host.RoomID = room.ID
 	if err := saveUserToHot(host); err != nil {
+		return nil, err
+	}
+	return room, nil
+}
+
+func JoinRoom(RoomID int64, uid string) (roomInfo *model.Room, err error) {
+	room, err := getRoomFromHot(RoomID)
+	if err != nil {
+		return nil, err
+	}
+	if room == nil {
+		return nil, fmt.Errorf("room not found")
+	}
+	if room.Status != consts.RoomStatus_Waiting {
+		return nil, fmt.Errorf("room not in waiting status")
+	}
+	var seat *model.SeatInfo
+	for _, s := range room.Seats {
+		if s.Status == consts.SeatStatus_Empty {
+			seat = s
+			break
+		}
+	}
+	if seat == nil {
+		return nil, fmt.Errorf("all seats are full")
+	}
+	user, err := getUserFromHot(uid)
+	if err != nil {
+		return nil, err
+	}
+	seat.UID = user.UID
+	seat.Status = consts.SeatStatus_On
+	seat.Nickname = user.Nickname
+	seat.IconURL = user.IconURL
+	if err := saveRoomToHot(room); err != nil {
+		return nil, err
+	}
+	user.RoomID = RoomID
+	if err := saveUserToHot(user); err != nil {
+		return nil, err
+	}
+	return room, nil
+}
+
+func ExitRoom(uid string) (*model.Room, error) {
+	user, err := getUserFromHot(uid)
+	if err != nil {
+		return nil, err
+	}
+	if user.RoomID == 0 {
+		return nil, fmt.Errorf("user not in room")
+	}
+
+	room, err := getRoomFromHot(user.RoomID)
+	if err != nil {
+		return nil, err
+	}
+	if room == nil {
+		return nil, fmt.Errorf("room not found")
+	}
+	seat := room.GetSeatByUID(uid)
+	for _, s := range room.Seats {
+		if s.UID == uid {
+			if room.Status != consts.RoomStatus_Playing {
+				s.UID = ""
+				s.Status = consts.SeatStatus_Empty
+				s.Nickname = ""
+				s.IconURL = ""
+				s.Ready = false
+				s.Bussiness = &model.SeatBussiness{}
+			} else {
+				s.Status = consts.SeatStatus_Exit
+			}
+			seat = s
+			break
+		}
+	}
+	if seat == nil {
+		return nil, fmt.Errorf("seat not found")
+	}
+	if room.GetUserCount() == 0 {
+		room.Status = consts.RoomStatus_Dismiss
+		if err := svc.db.Model(&model.Room{}).Where("id = ?", room.ID).Update("status", consts.RoomStatus_Dismiss).Error; err != nil {
+			return nil, err
+		}
+		if err := dismissRoomInHot(room.ID); err != nil {
+			return nil, err
+		}
+	} else {
+		if room.OwnerID == uid {
+			for _, s := range room.Seats {
+				if s.Status == consts.SeatStatus_On {
+					room.OwnerID = s.UID
+					break
+				}
+			}
+		}
+		if err := saveRoomToHot(room); err != nil {
+			return nil, err
+		}
+	}
+	user.RoomID = 0
+	if err := saveUserToHot(user); err != nil {
+		return nil, err
+	}
+	return room, nil
+}
+
+func ReadyGame(RoomID int64, seatID int32, uid string, r bool) (roomInfo *model.Room, err error) {
+	room, err := getRoomFromHot(RoomID)
+	if err != nil {
+		return nil, err
+	}
+	if room == nil {
+		return nil, fmt.Errorf("room not found")
+	}
+	if seatID < 0 || seatID >= int32(len(room.Seats)) {
+		return nil, fmt.Errorf("seat id out of range")
+	}
+	var seat = room.Seats[seatID]
+	if seat.UID != uid {
+		return nil, fmt.Errorf("seat uid not match")
+	}
+	seat.Ready = r
+	if err := saveRoomToHot(room); err != nil {
 		return nil, err
 	}
 	return room, nil

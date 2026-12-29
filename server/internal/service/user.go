@@ -5,18 +5,13 @@ import (
 	"fmt"
 	"server/internal/model"
 	"server/pkg/consts"
-
-	"github.com/redis/go-redis/v9"
 )
 
 func getUserFromHot(uid string) (*model.User, error) {
 	var user = &model.User{}
 	data, err := svc.rds.Get(svc.ctx, fmt.Sprintf(consts.KeyFormatUser, uid)).Bytes()
-	if err == redis.Nil {
-		return nil, nil
-	}
 	if err != nil {
-		return nil, fmt.Errorf("get user from redis error: %w", err)
+		return nil, err
 	}
 	err = json.Unmarshal([]byte(data), user)
 	if err != nil {

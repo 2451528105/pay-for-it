@@ -200,6 +200,8 @@ func (*ExitRoomRequest) Descriptor() ([]byte, []int) {
 type ReadyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ready         bool                   `protobuf:"varint,1,opt,name=ready,proto3" json:"ready,omitempty"`
+	SeatId        int32                  `protobuf:"varint,2,opt,name=seat_id,json=seatId,proto3" json:"seat_id,omitempty"`
+	RoomId        int64                  `protobuf:"varint,3,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -241,6 +243,20 @@ func (x *ReadyRequest) GetReady() bool {
 	return false
 }
 
+func (x *ReadyRequest) GetSeatId() int32 {
+	if x != nil {
+		return x.SeatId
+	}
+	return 0
+}
+
+func (x *ReadyRequest) GetRoomId() int64 {
+	if x != nil {
+		return x.RoomId
+	}
+	return 0
+}
+
 var File_client_message_proto protoreflect.FileDescriptor
 
 const file_client_message_proto_rawDesc = "" +
@@ -253,9 +269,11 @@ const file_client_message_proto_rawDesc = "" +
 	"\troom_name\x18\x03 \x01(\tR\broomName\"*\n" +
 	"\x0fJoinRoomRequest\x12\x17\n" +
 	"\aroom_id\x18\x01 \x01(\x03R\x06roomId\"\x11\n" +
-	"\x0fExitRoomRequest\"$\n" +
+	"\x0fExitRoomRequest\"V\n" +
 	"\fReadyRequest\x12\x14\n" +
-	"\x05ready\x18\x01 \x01(\bR\x05readyB\x06Z\x04.;pbb\x06proto3"
+	"\x05ready\x18\x01 \x01(\bR\x05ready\x12\x17\n" +
+	"\aseat_id\x18\x02 \x01(\x05R\x06seatId\x12\x17\n" +
+	"\aroom_id\x18\x03 \x01(\x03R\x06roomIdB\x06Z\x04.;pbb\x06proto3"
 
 var (
 	file_client_message_proto_rawDescOnce sync.Once

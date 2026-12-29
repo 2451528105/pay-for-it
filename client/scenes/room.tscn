@@ -5,6 +5,27 @@
 [ext_resource type="Texture2D" uid="uid://cugfb0okmk04b" path="res://images/ui/准备.png" id="2_14vil"]
 [ext_resource type="PackedScene" uid="uid://cr1jd2ecbwymf" path="res://scenes/seat.tscn" id="3_jxe34"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1atq"]
+bg_color = Color(0.4129697, 0.33892778, 0.3341948, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu6x"]
+bg_color = Color(1, 0.52156866, 0.2901961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14vil"]
+bg_color = Color(0.69976443, 0.5950383, 0.08777613, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Room" type="Control" unique_id=572915078]
 layout_mode = 3
 anchors_preset = 15
@@ -21,6 +42,24 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ExitButton" type="Button" parent="Panel" unique_id=962726587]
+custom_minimum_size = Vector2(80, 36)
+custom_maximum_size = Vector2(80, 36)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -87.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = 43.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1atq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5gu6x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_14vil")
+text = "退出房间"
 
 [node name="ReadyButton" type="CheckButton" parent="Panel" unique_id=1874329940]
 layout_mode = 1
@@ -41,33 +80,37 @@ layout_mode = 1
 anchors_preset = 7
 anchor_top = 1.0
 anchor_bottom = 1.0
+offset_left = -100.0
 offset_top = -60.0
+offset_right = 100.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="SeatLeft" parent="Panel" unique_id=1106408978 instance=ExtResource("3_jxe34")]
+[node name="SeatLeft" parent="Panel" unique_id=1751991650 instance=ExtResource("3_jxe34")]
 layout_mode = 1
 anchors_preset = 4
 anchor_left = 0.0
 anchor_right = 0.0
 offset_left = 0.0
-offset_right = 250.0
+offset_right = 200.0
 grow_horizontal = 1
 
-[node name="SeatTop" parent="Panel" unique_id=817918081 instance=ExtResource("3_jxe34")]
+[node name="SeatTop" parent="Panel" unique_id=1901260912 instance=ExtResource("3_jxe34")]
 layout_mode = 1
 anchors_preset = 5
 anchor_top = 0.0
 anchor_bottom = 0.0
+offset_left = -100.0
 offset_top = 0.0
+offset_right = 100.0
 offset_bottom = 60.0
 grow_vertical = 1
 
-[node name="SeatRight" parent="Panel" unique_id=1601351192 instance=ExtResource("3_jxe34")]
+[node name="SeatRight" parent="Panel" unique_id=231809140 instance=ExtResource("3_jxe34")]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -250.0
+offset_left = -200.0
 offset_right = 0.0
 grow_horizontal = 0

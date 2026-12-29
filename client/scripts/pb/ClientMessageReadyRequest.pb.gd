@@ -9,6 +9,8 @@ extends RefCounted
 
 # Fields
 var _ready: bool = false
+var _seat_id: int = 0
+var _room_id: int = 0
 
 # Accessors
 
@@ -21,6 +23,22 @@ func get_ready() -> bool:
 	return _ready
 
 
+func set_seat_id(value: int) -> void:
+	_seat_id = value
+
+
+func get_seat_id() -> int:
+	return _seat_id
+
+
+func set_room_id(value: int) -> void:
+	_room_id = value
+
+
+func get_room_id() -> int:
+	return _room_id
+
+
 # Serialization
 
 
@@ -31,6 +49,14 @@ func to_bytes() -> PackedByteArray:
 	if _ready != false:
 		result.append_array(ProtoCoreUtils.encode_varint(8))
 		result.append_array(ProtoCoreUtils.encode_varint(_ready))
+	# Field seat_id
+	if _seat_id != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(16))
+		result.append_array(ProtoCoreUtils.encode_varint(_seat_id))
+	# Field room_id
+	if _room_id != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(24))
+		result.append_array(ProtoCoreUtils.encode_varint(_room_id))
 	return result
 
 
@@ -56,6 +82,20 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				if result["size"] == -1:
 					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
 				_ready = result["value"] != 0
+				offset += result["size"]
+			2:
+				# Field seat_id
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_seat_id = result["value"]
+				offset += result["size"]
+			3:
+				# Field room_id
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_room_id = result["value"]
 				offset += result["size"]
 			_:
 				# Skip unknown field
@@ -94,6 +134,14 @@ func to_text(indent_level: int = 0) -> String:
 	# Field ready
 	if _ready:
 		result += indent + "ready: " + str(_ready).to_lower() + "\n"
+
+	# Field seat_id
+	if _seat_id != 0:
+		result += indent + "seat_id: " + str(_seat_id) + "\n"
+
+	# Field room_id
+	if _room_id != 0:
+		result += indent + "room_id: " + str(_room_id) + "\n"
 
 	return result
 
@@ -135,6 +183,34 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
 				_ready = id_result["value"] == "true"
 				pos = id_result["pos"]
+			"seat_id":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_seat_id = num_result.int_value
+				pos = num_result.pos
+			"room_id":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_room_id = num_result.int_value
+				pos = num_result.pos
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -167,5 +243,9 @@ func _to_string() -> String:
 
 	if _ready != false:
 		parts.append("ready: " + str(_ready))
+	if _seat_id != 0:
+		parts.append("seat_id: " + str(_seat_id))
+	if _room_id != 0:
+		parts.append("room_id: " + str(_room_id))
 
 	return "ReadyRequest { " + ", ".join(parts) + " }"

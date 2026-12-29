@@ -1,16 +1,26 @@
 [gd_scene format=3 uid="uid://cr1jd2ecbwymf"]
 
-[ext_resource type="Texture2D" uid="uid://1rfil10ywnd0" path="res://images/ui/seat_panel.png" id="1_5cj7i"]
 [ext_resource type="Texture2D" uid="uid://26wcm7gghibh" path="res://images/icon/snow_scarf.png" id="1_lxikd"]
 [ext_resource type="Texture2D" uid="uid://d27pikldme6m" path="res://images/ui/头像框3.0.png" id="2_5cj7i"]
 [ext_resource type="Script" uid="uid://6ti7na0dv8cv" path="res://scripts/view/seat.gd" id="2_o00uj"]
 [ext_resource type="Texture2D" uid="uid://dtfj0ksr4jjt7" path="res://images/ui/ready.png" id="3_o00uj"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3wwl"]
-texture = ExtResource("1_5cj7i")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o00uj"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.39807707, 0.40833256, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="Seat" type="Control" unique_id=902300745]
-custom_minimum_size = Vector2(250, 60)
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 60)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -26,16 +36,17 @@ grow_vertical = 2
 script = ExtResource("2_o00uj")
 
 [node name="Panel" type="Panel" parent="." unique_id=1189763002]
-self_modulate = Color(1, 0.7137255, 0.5686275, 0.3882353)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_j3wwl")
+theme_override_styles/panel = SubResource("StyleBoxFlat_o00uj")
 
 [node name="PlayerRow" type="HBoxContainer" parent="." unique_id=110544673]
+custom_minimum_size = Vector2(180, 0)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,7 +55,7 @@ offset_left = 10.0
 offset_right = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Icon" type="TextureRect" parent="PlayerRow" unique_id=1507132300]
@@ -75,8 +86,8 @@ expand_mode = 1
 [node name="Nickname" type="Label" parent="PlayerRow" unique_id=1683666392]
 layout_mode = 2
 size_flags_horizontal = 6
-theme_override_font_sizes/font_size = 20
-text = "楚燧原"
+theme_override_font_sizes/font_size = 12
+text = "楚燧原的天气不错"
 
 [node name="Ready" type="TextureRect" parent="PlayerRow" unique_id=863745990]
 custom_minimum_size = Vector2(30, 30)
