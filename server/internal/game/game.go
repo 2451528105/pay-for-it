@@ -23,16 +23,17 @@ const (
 )
 
 type Game struct {
-	nodeID    string
-	ip        string
-	version   string
-	routes    sync.Map            //路由
-	sessions  sync.Map            //用户链接
-	wsServer  *ws.WebsocketServer // ws服务
-	netServer *http.Server        //网络服务
-	urm       *UserRequestManager //用户请求管理器
-	orm       *gorm.DB
-	rds       redis.UniversalClient
+	nodeID            string
+	ip                string
+	version           string
+	routes            sync.Map            //路由
+	sessions          sync.Map            //用户链接
+	wsServer          *ws.WebsocketServer // ws服务
+	netServer         *http.Server        //网络服务
+	urm               *UserRequestManager //用户请求管理器
+	orm               *gorm.DB
+	rds               redis.UniversalClient
+	disconnectHandler func(uid string)
 }
 
 func NewGame() *Game {
@@ -47,7 +48,7 @@ func (g *Game) Start() (err error) {
 
 	g.wsServer.HandleByteMessage(g.HandleByteMessage)
 	g.wsServer.HandleTextMessage(g.HandleTextMessage)
-	g.wsServer.HandleDisconnect(g.HandleDisconnect)
+	g.wsServer.HandleDisconnect(g.disconnectHandler)
 	g.ip, err = tools.GetLocalIP()
 	if err != nil {
 		return err
@@ -244,4 +245,8 @@ func (g *Game) SendMessage(uid string, data []byte) {
 	if err := c.(*ws.Connection).SendBinary(data); err != nil {
 		fmt.Printf("[SendMessage] failed,error:%v,uid:%s\n", err, uid)
 	}
+}
+
+func (g *Game) SetHandleDisconnect(handler func(uid string)) {
+	g.disconnectHandler = handler
 }

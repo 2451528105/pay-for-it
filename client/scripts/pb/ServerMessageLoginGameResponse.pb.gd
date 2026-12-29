@@ -9,6 +9,7 @@ extends RefCounted
 
 # Fields
 var _user_info: ServerMessageUserInfo = null
+var _room_info: ServerMessageRoomInfo = null
 
 # Accessors
 
@@ -22,6 +23,15 @@ func get_user_info() -> ServerMessageUserInfo:
 	return _user_info
 
 
+func new_room_info() -> ServerMessageRoomInfo:
+	_room_info = ServerMessageRoomInfo.new()
+	return _room_info
+
+
+func get_room_info() -> ServerMessageRoomInfo:
+	return _room_info
+
+
 # Serialization
 
 
@@ -32,6 +42,12 @@ func to_bytes() -> PackedByteArray:
 	if _user_info != null:
 		result.append_array(ProtoCoreUtils.encode_varint(10))
 		var msg_data: PackedByteArray = _user_info.to_bytes()
+		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
+		result.append_array(msg_data)
+	# Field room_info
+	if _room_info != null:
+		result.append_array(ProtoCoreUtils.encode_varint(18))
+		var msg_data: PackedByteArray = _room_info.to_bytes()
 		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
 		result.append_array(msg_data)
 	return result
@@ -68,6 +84,24 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				var msg_data: PackedByteArray = data.slice(offset, offset + length)
 				_user_info = ServerMessageUserInfo.new()
 				var msg_result: ProtoCoreUtils.ProtobufError = _user_info.from_bytes(msg_data)
+				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+					return msg_result
+				offset += length
+			2:
+				# Field room_info
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				var msg_data: PackedByteArray = data.slice(offset, offset + length)
+				_room_info = ServerMessageRoomInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = _room_info.from_bytes(msg_data)
 				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 					return msg_result
 				offset += length
@@ -109,6 +143,12 @@ func to_text(indent_level: int = 0) -> String:
 	if _user_info != null:
 		result += indent + "user_info {\n"
 		result += _user_info.to_text(indent_level + 1)
+		result += indent + "}\n"
+
+	# Field room_info
+	if _room_info != null:
+		result += indent + "room_info {\n"
+		result += _room_info.to_text(indent_level + 1)
 		result += indent + "}\n"
 
 	return result
@@ -167,6 +207,36 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					var parse_result: ProtoCoreUtils.ProtobufError = _user_info.from_text(msg_text)
 					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 						return parse_result
+			"room_info":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				# Parse message
+				if pos < text.length() and text[pos] == "{":
+					pos = pos + 1  # Skip opening brace
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+					# Extract message body
+					var msg_start: int = pos
+					var depth: int = 1
+					while pos < text.length() and depth > 0:
+						if text[pos] == "{":
+							depth = depth + 1
+						elif text[pos] == "}":
+							depth = depth - 1
+							if depth == 0:
+								break
+						pos = pos + 1
+
+					var msg_text: String = text.substr(msg_start, pos - msg_start)
+					pos = pos + 1  # Skip closing brace
+
+					_room_info = ServerMessageRoomInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = _room_info.from_text(msg_text)
+					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+						return parse_result
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -199,5 +269,7 @@ func _to_string() -> String:
 
 	if _user_info != null:
 		parts.append("user_info: " + str(_user_info))
+	if _room_info != null:
+		parts.append("room_info: " + str(_room_info))
 
 	return "LoginGameResponse { " + ", ".join(parts) + " }"

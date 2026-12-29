@@ -24,6 +24,7 @@ const (
 type LoginGameResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserInfo      *UserInfo              `protobuf:"bytes,1,opt,name=user_info,json=userInfo,proto3" json:"user_info,omitempty"` // 用户信息
+	RoomInfo      *RoomInfo              `protobuf:"bytes,2,opt,name=room_info,json=roomInfo,proto3" json:"room_info,omitempty"` // 房间信息
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -61,6 +62,13 @@ func (*LoginGameResponse) Descriptor() ([]byte, []int) {
 func (x *LoginGameResponse) GetUserInfo() *UserInfo {
 	if x != nil {
 		return x.UserInfo
+	}
+	return nil
+}
+
+func (x *LoginGameResponse) GetRoomInfo() *RoomInfo {
+	if x != nil {
+		return x.RoomInfo
 	}
 	return nil
 }
@@ -582,9 +590,10 @@ var File_server_message_proto protoreflect.FileDescriptor
 
 const file_server_message_proto_rawDesc = "" +
 	"\n" +
-	"\x14server_message.proto\x12\x02pb\">\n" +
+	"\x14server_message.proto\x12\x02pb\"i\n" +
 	"\x11LoginGameResponse\x12)\n" +
-	"\tuser_info\x18\x01 \x01(\v2\f.pb.UserInfoR\buserInfo\"?\n" +
+	"\tuser_info\x18\x01 \x01(\v2\f.pb.UserInfoR\buserInfo\x12)\n" +
+	"\troom_info\x18\x02 \x01(\v2\f.pb.RoomInfoR\broomInfo\"?\n" +
 	"\x12CreateRoomResponse\x12)\n" +
 	"\troom_info\x18\x01 \x01(\v2\f.pb.RoomInfoR\broomInfo\"=\n" +
 	"\x10JoinRoomResponse\x12)\n" +
@@ -646,16 +655,17 @@ var file_server_message_proto_goTypes = []any{
 }
 var file_server_message_proto_depIdxs = []int32{
 	5, // 0: pb.LoginGameResponse.user_info:type_name -> pb.UserInfo
-	6, // 1: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
-	6, // 2: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
-	7, // 3: pb.RoomInfo.seats_info:type_name -> pb.SeatInfo
-	9, // 4: pb.RoomInfo.bussiness:type_name -> pb.RoomBusinessInfo
-	8, // 5: pb.SeatInfo.bussiness:type_name -> pb.SeatBusinessInfo
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	6, // 1: pb.LoginGameResponse.room_info:type_name -> pb.RoomInfo
+	6, // 2: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
+	6, // 3: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
+	7, // 4: pb.RoomInfo.seats_info:type_name -> pb.SeatInfo
+	9, // 5: pb.RoomInfo.bussiness:type_name -> pb.RoomBusinessInfo
+	8, // 6: pb.SeatInfo.bussiness:type_name -> pb.SeatBusinessInfo
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_server_message_proto_init() }

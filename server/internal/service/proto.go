@@ -6,6 +6,9 @@ import (
 )
 
 func ConverToPbRoom(room *model.Room) *pb.RoomInfo {
+	if room == nil {
+		return nil
+	}
 	pbRoom := &pb.RoomInfo{
 		RoomId:    room.ID,
 		OwnerId:   room.OwnerID,
@@ -23,6 +26,9 @@ func ConverToPbRoom(room *model.Room) *pb.RoomInfo {
 }
 
 func ConverToPbSeat(seat *model.SeatInfo) *pb.SeatInfo {
+	if seat == nil {
+		return nil
+	}
 	return &pb.SeatInfo{
 		Uid:       seat.UID,
 		SeatId:    seat.SeatID,
@@ -35,9 +41,28 @@ func ConverToPbSeat(seat *model.SeatInfo) *pb.SeatInfo {
 }
 
 func ConverToPbRoomBusiness(business *model.RoomBusiness) *pb.RoomBusinessInfo {
+	if business == nil {
+		return nil
+	}
 	return &pb.RoomBusinessInfo{}
 }
 
 func ConverToPbSeatBusiness(business *model.SeatBussiness) *pb.SeatBusinessInfo {
+	if business == nil {
+		return nil
+	}
 	return &pb.SeatBusinessInfo{}
+}
+
+func ConverToPbUser(user *model.User) *pb.UserInfo {
+	if user == nil {
+		return nil
+	}
+	return &pb.UserInfo{
+		Uid:      user.UID,
+		Nickname: user.Nickname,
+		Sex:      user.Sex,
+		Email:    user.Email,
+		IconUrl:  user.IconURL,
+	}
 }

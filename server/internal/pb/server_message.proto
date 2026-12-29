@@ -5,6 +5,7 @@ option go_package = ".;pb";
 
 message LoginGameResponse {
     UserInfo user_info = 1;   // 用户信息
+    RoomInfo room_info = 2;   // 房间信息
 }
 
 

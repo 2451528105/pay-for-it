@@ -35,9 +35,6 @@ func (g *Game) HandleTextMessage(msg string) {
 	fmt.Println("ws收到文本信息,服务暂时无法处理无法处理...")
 
 }
-func (g *Game) HandleDisconnect(uid string) {
-	fmt.Println("ws处理玩家<", uid, ">断开连接逻辑")
-}
 
 func GetFullRoute(version, route string) string {
 	return fmt.Sprintf("%s:%s", version, route)

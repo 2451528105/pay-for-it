@@ -24,5 +24,9 @@ func LoginGame(uid string) (*model.User, *model.Room, error) {
 	if err = saveUserToHot(user); err != nil {
 		return nil, nil, err
 	}
-	return user, nil, nil
+	room, err := getRoomFromHot(user.RoomID)
+	if err != nil {
+		return nil, nil, err
+	}
+	return user, room, nil
 }

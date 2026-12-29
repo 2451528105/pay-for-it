@@ -10,7 +10,7 @@ import (
 func Start(startAt time.Time) error {
 	//创建游戏实例
 	g := game.NewGame()
-
+	g.SetHandleDisconnect(ws.Disconnect)
 	//注册路由
 	g.RegisterWsRoute(consts.LOGIN_GAME, game.Handler(ws.LoginGame))
 	g.RegisterWsRoute(consts.CREATE_ROOM, game.Handler(ws.CreateRoom))
