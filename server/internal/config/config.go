@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"time"
 
 	"gopkg.in/yaml.v3"
 )
@@ -9,8 +10,9 @@ import (
 var Cfg *Config = &Config{}
 
 type Config struct {
-	Postgres *PgsqlConfig `yaml:"postgres"`
-	Redis    *RedisConfig `yaml:"redis"`
+	Postgres *PgsqlConfig   `yaml:"postgres"`
+	Redis    *RedisConfig   `yaml:"redis"`
+	Offline  *OfflineConfig `yaml:"offline"`
 }
 
 type PgsqlConfig struct {
@@ -26,6 +28,12 @@ type RedisConfig struct {
 	Username   string `yaml:"username"`
 	Password   string `yaml:"password"`
 	DB         int    `yaml:"db"`
+}
+
+type OfflineConfig struct {
+	CheckPeriod time.Duration `yaml:"check_period"`
+	KickTimeout time.Duration `yaml:"kick_timeout"`
+	HotTimeout  time.Duration `yaml:"hot_timeout"`
 }
 
 func (c *Config) Init(path string) error {

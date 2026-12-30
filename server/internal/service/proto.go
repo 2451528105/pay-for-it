@@ -36,6 +36,7 @@ func ConverToPbSeat(seat *model.SeatInfo) *pb.SeatInfo {
 		IconUrl:   seat.IconURL,
 		Ready:     seat.Ready,
 		Status:    string(seat.Status),
+		Online:    seat.Online,
 		Bussiness: ConverToPbSeatBusiness(seat.Bussiness),
 	}
 }

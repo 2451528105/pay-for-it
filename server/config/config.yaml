@@ -10,3 +10,7 @@ redis:
   username: 
   password: admin123
   db: 0
+offline:
+  check_period: 5s
+  kick_timeout: 30s
+  hot_timeout: 900s

@@ -30,3 +30,10 @@ func saveUserToHot(user *model.User) error {
 	}
 	return nil
 }
+
+func deleteUserFromHot(uid string) error {
+	if err := svc.rds.Del(svc.ctx, fmt.Sprintf(consts.KeyFormatUser, uid)).Err(); err != nil {
+		return fmt.Errorf("delete user from redis error: %w", err)
+	}
+	return nil
+}

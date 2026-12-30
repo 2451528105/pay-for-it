@@ -51,6 +51,7 @@ message SeatInfo {
     bool ready = 5;
     string status = 6;
     SeatBusinessInfo bussiness = 7;
+    bool online = 8;
 }
 // 座位业务信息
 message SeatBusinessInfo {

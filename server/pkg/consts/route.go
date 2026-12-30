@@ -8,7 +8,7 @@ const (
 	JOIN_ROOM   WsRoute = "join_room"
 	EXIT_ROOM   WsRoute = "exit_room"
 	READY       WsRoute = "ready"
-	RoomInfo    WsRoute = "room_info"
+	ROOM_INFO   WsRoute = "room_info"
 )
 
 const (

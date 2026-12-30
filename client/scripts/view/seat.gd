@@ -57,6 +57,9 @@ func apply_data(data:SeatData)->void:
 		ready_set(data.ready)
 		self_set(data.uid==PlayerInfo.uid)
 		info_set(true,data)
+		var alpha := 1.0 if data.online else 0.4
+		icon.modulate.a = alpha
+		nickname.modulate.a = alpha
 		
 func _init_seat()->void:
 	ready_set(false)

@@ -8,6 +8,7 @@ type SeatInfo struct {
 	Nickname  string            `json:"nickname" redis:"nickname"`
 	IconURL   string            `json:"icon_url" redis:"icon_url"`
 	Ready     bool              `json:"ready" redis:"ready"`
+	Online    bool              `json:"online" redis:"online"`
 	Status    consts.SeatStatus `json:"status" redis:"status"`
 	Bussiness *SeatBussiness    `json:"bussiness" redis:"bussiness"`
 }

@@ -15,6 +15,7 @@ var _icon_url: String = ""
 var _ready: bool = false
 var _status: String = ""
 var _bussiness: ServerMessageSeatBusinessInfo = null
+var _online: bool = false
 
 # Accessors
 
@@ -67,6 +68,7 @@ func get_status() -> String:
 	return _status
 
 
+
 func new_bussiness() -> ServerMessageSeatBusinessInfo:
 	_bussiness = ServerMessageSeatBusinessInfo.new()
 	return _bussiness
@@ -74,6 +76,14 @@ func new_bussiness() -> ServerMessageSeatBusinessInfo:
 
 func get_bussiness() -> ServerMessageSeatBusinessInfo:
 	return _bussiness
+
+
+func set_online(value: bool) -> void:
+	_online = value
+
+
+func get_online() -> bool:
+	return _online
 
 
 # Serialization
@@ -120,6 +130,10 @@ func to_bytes() -> PackedByteArray:
 		var msg_data: PackedByteArray = _bussiness.to_bytes()
 		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
 		result.append_array(msg_data)
+	# Field online
+	if _online != false:
+		result.append_array(ProtoCoreUtils.encode_varint(64))
+		result.append_array(ProtoCoreUtils.encode_varint(_online))
 	return result
 
 
@@ -227,6 +241,13 @@ func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 					return msg_result
 				offset += length
+			8:
+				# Field online
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_online = result["value"] != 0
+				offset += result["size"]
 			_:
 				# Skip unknown field
 				match wire_type:
@@ -294,6 +315,10 @@ func to_text(indent_level: int = 0) -> String:
 		result += indent + "bussiness {\n"
 		result += _bussiness.to_text(indent_level + 1)
 		result += indent + "}\n"
+
+	# Field online
+	if _online:
+		result += indent + "online: " + str(_online).to_lower() + "\n"
 
 	return result
 
@@ -435,6 +460,20 @@ func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 					var parse_result: ProtoCoreUtils.ProtobufError = _bussiness.from_text(msg_text)
 					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
 						return parse_result
+			"online":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var id_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_identifier(
+						text,
+						pos
+				)
+				if "error" in id_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_online = id_result["value"] == "true"
+				pos = id_result["pos"]
 			_:
 				# Unknown field - skip it
 				push_warning("Unknown field: " + field_name)
@@ -479,5 +518,7 @@ func _to_string() -> String:
 		parts.append("status: " + str(_status))
 	if _bussiness != null:
 		parts.append("bussiness: " + str(_bussiness))
+	if _online != false:
+		parts.append("online: " + str(_online))
 
 	return "SeatInfo { " + ", ".join(parts) + " }"

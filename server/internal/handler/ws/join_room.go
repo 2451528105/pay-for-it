@@ -14,7 +14,6 @@ func JoinRoom(ctx game.Context, request *pb.JoinRoomRequest) {
 		ctx.ErrResp(consts.ServerErr, err.Error())
 		return
 	}
-	pushRoomInfo(ctx, roomInfo, uid)
 	ctx.OKResp(
 		&pb.JoinRoomResponse{
 			RoomInfo: service.ConverToPbRoom(roomInfo),

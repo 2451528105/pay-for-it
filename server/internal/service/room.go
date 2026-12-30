@@ -75,6 +75,7 @@ func CreateRoom(uid string, roomType consts.RoomType, mode consts.GameMode, name
 	room.Seats[0].Status = consts.SeatStatus_On
 	room.Seats[0].Nickname = host.Nickname
 	room.Seats[0].IconURL = host.IconURL
+	room.Seats[0].Online = true
 
 	if err := svc.db.Create(room).Error; err != nil {
 		return nil, err
@@ -118,6 +119,7 @@ func JoinRoom(RoomID int64, uid string) (roomInfo *model.Room, err error) {
 	seat.Status = consts.SeatStatus_On
 	seat.Nickname = user.Nickname
 	seat.IconURL = user.IconURL
+	seat.Online = true
 	if err := saveRoomToHot(room); err != nil {
 		return nil, err
 	}
@@ -125,6 +127,7 @@ func JoinRoom(RoomID int64, uid string) (roomInfo *model.Room, err error) {
 	if err := saveUserToHot(user); err != nil {
 		return nil, err
 	}
+	svc.Push(consts.ROOM_INFO, ConverToPbRoom(room), room.GetUids("")...)
 	return room, nil
 }
 
@@ -153,6 +156,7 @@ func ExitRoom(uid string) (*model.Room, error) {
 				s.Nickname = ""
 				s.IconURL = ""
 				s.Ready = false
+				s.Online = false
 				s.Bussiness = &model.SeatBussiness{}
 			} else {
 				s.Status = consts.SeatStatus_Exit
@@ -189,6 +193,7 @@ func ExitRoom(uid string) (*model.Room, error) {
 	if err := saveUserToHot(user); err != nil {
 		return nil, err
 	}
+	svc.Push(consts.ROOM_INFO, ConverToPbRoom(room), room.GetUids("")...)
 	return room, nil
 }
 
@@ -211,5 +216,6 @@ func ReadyGame(RoomID int64, seatID int32, uid string, r bool) (roomInfo *model.
 	if err := saveRoomToHot(room); err != nil {
 		return nil, err
 	}
+	svc.Push(consts.ROOM_INFO, ConverToPbRoom(room), room.GetUids("")...)
 	return room, nil
 }

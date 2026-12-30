@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"server/internal/api_model"
+	"server/internal/config"
+	"server/internal/pb"
 	"server/internal/service"
 	"server/pkg/consts"
 	"server/pkg/tools"
@@ -15,6 +17,7 @@ import (
 
 	"github.com/coder/websocket"
 	"github.com/redis/go-redis/v9"
+	"google.golang.org/protobuf/proto"
 	"gorm.io/gorm"
 )
 
@@ -69,8 +72,9 @@ func (g *Game) Start() (err error) {
 	if err != nil {
 		return err
 	}
-	service.Init(g.orm, g.rds)
+	service.Init(g.orm, g.rds, g.Push)
 
+	g.runOfflineTimer()
 	mux := http.NewServeMux()
 	//初始化websocket服务路由
 	g.initWSMux(mux)
@@ -140,8 +144,11 @@ func (g *Game) initWSMux(mux *http.ServeMux) {
 		//连接结束时的后处理：关闭并删除连接
 		defer func() {
 			conn.Close(websocket.StatusNormalClosure, "ws服务结束")
-			g.sessions.Delete(uid)
-			g.wsServer.OnDisconnect(uid)
+			cur, ok := g.sessions.Load(uid)
+			if ok && cur == newConnection {
+				g.sessions.Delete(uid)
+				g.wsServer.OnDisconnect(uid)
+			}
 		}()
 
 		//监听消息
@@ -241,6 +248,7 @@ func (g *Game) SendMessage(uid string, data []byte) {
 	c, ok := g.sessions.Load(uid)
 	if !ok {
 		fmt.Println("[SendMessage] failed,error:session not found,uid:", uid)
+		return
 	}
 	if err := c.(*ws.Connection).SendBinary(data); err != nil {
 		fmt.Printf("[SendMessage] failed,error:%v,uid:%s\n", err, uid)
@@ -249,4 +257,48 @@ func (g *Game) SendMessage(uid string, data []byte) {
 
 func (g *Game) SetHandleDisconnect(handler func(uid string)) {
 	g.disconnectHandler = handler
+}
+
+func (g *Game) runOfflineTimer() {
+	go func() {
+		period := config.Cfg.Offline.CheckPeriod
+		if period <= 0 {
+			period = 5 * time.Second
+		}
+		ticker := time.NewTicker(period)
+		defer ticker.Stop()
+		for range ticker.C {
+			g.checkOffline()
+		}
+	}()
+
+}
+
+func (g *Game) checkOffline() {
+	fmt.Println("checkOffline...", time.Now().Format("2006-01-02 15:04:05"))
+	service.CheckOffline()
+}
+
+func (g *Game) Push(route consts.WsRoute, data proto.Message, uids ...string) {
+	if len(uids) <= 0 {
+		fmt.Println("[Push]广播列表为空")
+		return
+	}
+	body, _ := proto.Marshal(data)
+	for _, uid := range uids {
+		op := &pb.OutputMessage{
+			Header: &pb.Header{
+				Uid:       uid,
+				Version:   g.version,
+				Timestamp: time.Now().UnixMilli(),
+			},
+			MsgType:   consts.MsgTypePush,
+			ErrorCode: string(consts.Success),
+			Route:     string(route),
+			Body:      body,
+		}
+		bytes, _ := proto.Marshal(op)
+		g.SendMessage(uid, bytes)
+	}
+	fmt.Println("[Push] Success!", data, "uids:", uids)
 }

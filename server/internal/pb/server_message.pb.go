@@ -429,6 +429,7 @@ type SeatInfo struct {
 	Ready         bool                   `protobuf:"varint,5,opt,name=ready,proto3" json:"ready,omitempty"`
 	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	Bussiness     *SeatBusinessInfo      `protobuf:"bytes,7,opt,name=bussiness,proto3" json:"bussiness,omitempty"`
+	Online        bool                   `protobuf:"varint,8,opt,name=online,proto3" json:"online,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -510,6 +511,13 @@ func (x *SeatInfo) GetBussiness() *SeatBusinessInfo {
 		return x.Bussiness
 	}
 	return nil
+}
+
+func (x *SeatInfo) GetOnline() bool {
+	if x != nil {
+		return x.Online
+	}
+	return false
 }
 
 // 座位业务信息
@@ -616,7 +624,7 @@ const file_server_message_proto_rawDesc = "" +
 	"\x05state\x18\x06 \x01(\tR\x05state\x12+\n" +
 	"\n" +
 	"seats_info\x18\a \x03(\v2\f.pb.SeatInfoR\tseatsInfo\x122\n" +
-	"\tbussiness\x18\b \x01(\v2\x14.pb.RoomBusinessInfoR\tbussiness\"\xce\x01\n" +
+	"\tbussiness\x18\b \x01(\v2\x14.pb.RoomBusinessInfoR\tbussiness\"\xe6\x01\n" +
 	"\bSeatInfo\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x17\n" +
 	"\aseat_id\x18\x02 \x01(\x05R\x06seatId\x12\x1a\n" +
@@ -624,7 +632,8 @@ const file_server_message_proto_rawDesc = "" +
 	"\bicon_url\x18\x04 \x01(\tR\aiconUrl\x12\x14\n" +
 	"\x05ready\x18\x05 \x01(\bR\x05ready\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x122\n" +
-	"\tbussiness\x18\a \x01(\v2\x14.pb.SeatBusinessInfoR\tbussiness\"\x12\n" +
+	"\tbussiness\x18\a \x01(\v2\x14.pb.SeatBusinessInfoR\tbussiness\x12\x16\n" +
+	"\x06online\x18\b \x01(\bR\x06online\"\x12\n" +
 	"\x10SeatBusinessInfo\"\x12\n" +
 	"\x10RoomBusinessInfoB\x06Z\x04.;pbb\x06proto3"
 

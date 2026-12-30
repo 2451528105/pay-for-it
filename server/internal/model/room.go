@@ -34,3 +34,14 @@ func (r *Room) GetUserCount() int {
 	}
 	return count
 }
+
+func (r *Room) GetUids(except string) []string {
+	uids := make([]string, 0)
+	for _, s := range r.Seats {
+		if s.UID == "" || s.UID == except {
+			continue
+		}
+		uids = append(uids, s.UID)
+	}
+	return uids
+}

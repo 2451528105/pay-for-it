@@ -47,6 +47,7 @@ func update_info(info:ServerMessageRoomInfo)->void:
 		data.nickname = seat_info.get_nickname()
 		data.icon_url = seat_info.get_icon_url()
 		data.ready = seat_info.get_ready()
+		data.online = seat_info.get_online()
 		data.status = seat_info.get_status()
 		if data.uid==PlayerInfo.uid:
 			PlayerInfo.seat_id = seat_id
