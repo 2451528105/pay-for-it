@@ -7,29 +7,464 @@ extends RefCounted
 # Source: server_message.proto
 # DO NOT EDIT
 
+# Fields
+var _deck_l_count: int = 0
+var _deck_m_count: int = 0
+var _deck_h_count: int = 0
+var _show_l: Array[String] = []
+var _show_m: Array[String] = []
+var _show_h: Array[String] = []
+var _bank: ServerMessageGemsInfo = null
+
+# Accessors
+
+
+func set_deck_l_count(value: int) -> void:
+	_deck_l_count = value
+
+
+func get_deck_l_count() -> int:
+	return _deck_l_count
+
+
+func set_deck_m_count(value: int) -> void:
+	_deck_m_count = value
+
+
+func get_deck_m_count() -> int:
+	return _deck_m_count
+
+
+func set_deck_h_count(value: int) -> void:
+	_deck_h_count = value
+
+
+func get_deck_h_count() -> int:
+	return _deck_h_count
+
+
+func add_show_l(value: String) -> void:
+	_show_l.append(value)
+
+
+func get_show_l() -> Array[String]:
+	return _show_l
+
+
+func add_show_m(value: String) -> void:
+	_show_m.append(value)
+
+
+func get_show_m() -> Array[String]:
+	return _show_m
+
+
+func add_show_h(value: String) -> void:
+	_show_h.append(value)
+
+
+func get_show_h() -> Array[String]:
+	return _show_h
+
+
+func new_bank() -> ServerMessageGemsInfo:
+	_bank = ServerMessageGemsInfo.new()
+	return _bank
+
+
+func get_bank() -> ServerMessageGemsInfo:
+	return _bank
+
+
 # Serialization
 
 
 func to_bytes() -> PackedByteArray:
 	"""Serialize message to bytes."""
-	return PackedByteArray()
+	var result: PackedByteArray = PackedByteArray()
+	# Field deck_l_count
+	if _deck_l_count != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(8))
+		result.append_array(ProtoCoreUtils.encode_varint(_deck_l_count))
+	# Field deck_m_count
+	if _deck_m_count != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(16))
+		result.append_array(ProtoCoreUtils.encode_varint(_deck_m_count))
+	# Field deck_h_count
+	if _deck_h_count != 0:
+		result.append_array(ProtoCoreUtils.encode_varint(24))
+		result.append_array(ProtoCoreUtils.encode_varint(_deck_h_count))
+	# Field show_l (repeated)
+	for item in _show_l:
+		result.append_array(ProtoCoreUtils.encode_varint(34))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field show_m (repeated)
+	for item in _show_m:
+		result.append_array(ProtoCoreUtils.encode_varint(42))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field show_h (repeated)
+	for item in _show_h:
+		result.append_array(ProtoCoreUtils.encode_varint(50))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field bank
+	if _bank != null:
+		result.append_array(ProtoCoreUtils.encode_varint(58))
+		var msg_data: PackedByteArray = _bank.to_bytes()
+		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
+		result.append_array(msg_data)
+	return result
 
 
-func from_bytes(_data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
+func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 	"""Deserialize message from bytes."""
+	var offset: int = 0
+
+	while offset < data.size():
+		# Read field tag
+		var tag_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+		if tag_result["size"] == -1:
+			return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+		var tag: int = tag_result["value"]
+		offset += tag_result["size"]
+
+		var field_number: int = ProtoCoreUtils.get_field_number(tag)
+		var wire_type: int = ProtoCoreUtils.get_wire_type(tag)
+
+		match field_number:
+			1:
+				# Field deck_l_count
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_deck_l_count = result["value"]
+				offset += result["size"]
+			2:
+				# Field deck_m_count
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_deck_m_count = result["value"]
+				offset += result["size"]
+			3:
+				# Field deck_h_count
+				var result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+				if result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+				_deck_h_count = result["value"]
+				offset += result["size"]
+			4:
+				# Field show_l
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_show_l.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			5:
+				# Field show_m
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_show_m.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			6:
+				# Field show_h
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_show_h.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			7:
+				# Field bank
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				var msg_data: PackedByteArray = data.slice(offset, offset + length)
+				_bank = ServerMessageGemsInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = _bank.from_bytes(msg_data)
+				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+					return msg_result
+				offset += length
+			_:
+				# Skip unknown field
+				match wire_type:
+					0:  # Varint
+						var skip_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+								data,
+								offset
+						)
+						if skip_result["size"] == -1:
+							return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+						offset += skip_result["size"]
+					1:  # Fixed64
+						offset += 8
+					2:  # Length-delimited
+						var skip_length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+								data,
+								offset
+						)
+						if skip_length_result["size"] == -1:
+							return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+						offset += skip_length_result["size"] + skip_length_result["value"]
+					5:  # Fixed32
+						offset += 4
+					_:
+						return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+
 	return ProtoCoreUtils.ProtobufError.NO_ERRORS
 
 
-func to_text(_indent_level: int = 0) -> String:
+func to_text(indent_level: int = 0) -> String:
 	"""Serialize message to protobuf text format."""
-	return ""
+	var result: String = ""
+	var indent: String = "\t".repeat(indent_level)
+
+	# Field deck_l_count
+	if _deck_l_count != 0:
+		result += indent + "deck_l_count: " + str(_deck_l_count) + "\n"
+
+	# Field deck_m_count
+	if _deck_m_count != 0:
+		result += indent + "deck_m_count: " + str(_deck_m_count) + "\n"
+
+	# Field deck_h_count
+	if _deck_h_count != 0:
+		result += indent + "deck_h_count: " + str(_deck_h_count) + "\n"
+
+	# Repeated field show_l
+	for item in _show_l:
+		result += indent + 'show_l: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	# Repeated field show_m
+	for item in _show_m:
+		result += indent + 'show_m: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	# Repeated field show_h
+	for item in _show_h:
+		result += indent + 'show_h: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	# Field bank
+	if _bank != null:
+		result += indent + "bank {\n"
+		result += _bank.to_text(indent_level + 1)
+		result += indent + "}\n"
+
+	return result
 
 
-func from_text(_text: String) -> ProtoCoreUtils.ProtobufError:
+func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 	"""Deserialize message from protobuf text format."""
+	var pos: int = 0
+
+	while pos < text.length():
+		# Skip whitespace and comments
+		pos = ProtoCoreUtils.skip_whitespace(text, pos)
+		if pos >= text.length():
+			break
+
+		# Parse field name
+		var name_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_identifier(text, pos)
+		if "error" in name_result:
+			push_error(name_result["error"])
+			return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+		var field_name: String = name_result["value"]
+		pos = name_result["pos"]
+
+		# Skip whitespace before colon
+		pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+		# Match field name and parse value
+		match field_name:
+			"deck_l_count":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_deck_l_count = num_result.int_value
+				pos = num_result.pos
+			"deck_m_count":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_deck_m_count = num_result.int_value
+				pos = num_result.pos
+			"deck_h_count":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var num_result: ProtoCoreUtils.NumberParseResult = ProtoCoreUtils.parse_number(
+						text,
+						pos
+				)
+				if num_result.has_error():
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_deck_h_count = num_result.int_value
+				pos = num_result.pos
+			"show_l":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_show_l.append(str_result["value"])
+				pos = str_result["pos"]
+			"show_m":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_show_m.append(str_result["value"])
+				pos = str_result["pos"]
+			"show_h":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_show_h.append(str_result["value"])
+				pos = str_result["pos"]
+			"bank":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				# Parse message
+				if pos < text.length() and text[pos] == "{":
+					pos = pos + 1  # Skip opening brace
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+					# Extract message body
+					var msg_start: int = pos
+					var depth: int = 1
+					while pos < text.length() and depth > 0:
+						if text[pos] == "{":
+							depth = depth + 1
+						elif text[pos] == "}":
+							depth = depth - 1
+							if depth == 0:
+								break
+						pos = pos + 1
+
+					var msg_text: String = text.substr(msg_start, pos - msg_start)
+					pos = pos + 1  # Skip closing brace
+
+					_bank = ServerMessageGemsInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = _bank.from_text(msg_text)
+					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+						return parse_result
+			_:
+				# Unknown field - skip it
+				push_warning("Unknown field: " + field_name)
+				# Try to skip the value
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+					if pos < text.length() and text[pos] == "{":
+						# Skip message body
+						var depth: int = 1
+						pos = pos + 1
+						while pos < text.length() and depth > 0:
+							if text[pos] == "{":
+								depth = depth + 1
+							elif text[pos] == "}":
+								depth = depth - 1
+							pos = pos + 1
+					else:
+						# Skip to next field
+						while pos < text.length() and text[pos] not in ["\n", "#"]:
+							pos = pos + 1
+
 	return ProtoCoreUtils.ProtobufError.NO_ERRORS
 
 
 func _to_string() -> String:
 	"""Generate debug string representation."""
-	return "RoomBusinessInfo {}"
+	var parts: Array[String] = []
+
+	if _deck_l_count != 0:
+		parts.append("deck_l_count: " + str(_deck_l_count))
+	if _deck_m_count != 0:
+		parts.append("deck_m_count: " + str(_deck_m_count))
+	if _deck_h_count != 0:
+		parts.append("deck_h_count: " + str(_deck_h_count))
+	if _show_l.size() > 0:
+		parts.append("show_l: " + str(_show_l))
+	if _show_m.size() > 0:
+		parts.append("show_m: " + str(_show_m))
+	if _show_h.size() > 0:
+		parts.append("show_h: " + str(_show_h))
+	if _bank != null:
+		parts.append("bank: " + str(_bank))
+
+	return "RoomBusinessInfo { " + ", ".join(parts) + " }"

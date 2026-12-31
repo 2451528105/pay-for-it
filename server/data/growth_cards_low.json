@@ -1,0 +1,562 @@
+[
+  {
+    "code": "early_sleep",
+    "title": "早睡企鹅",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "morning_run",
+    "title": "晨跑企鹅",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "nutritious_bento",
+    "title": "营养便当",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "physical_exam",
+    "title": "定期体检",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "thermos_tactics",
+    "title": "保温杯战术",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "stretch_five_min",
+    "title": "拉伸五分钟",
+    "value_kind": 0,
+    "point": 1,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "walk_dog",
+    "title": "遛狗",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "sunbath",
+    "title": "日光浴",
+    "value_kind": 0,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "deep_breath",
+    "title": "深呼吸练习",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "unbreakable_man",
+    "title": "不破防企鹅",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "emotion_memo",
+    "title": "情绪备忘录",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "calm_three_sec",
+    "title": "冷静三秒钟",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "slack_recover",
+    "title": "摸鱼恢复术",
+    "value_kind": 1,
+    "point": 1,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "weekend_reboot",
+    "title": "周末重启",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "take_it_easy",
+    "title": "小事不慌",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "hold_stress",
+    "title": "抗压小企鹅",
+    "value_kind": 1,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "ai_basics",
+    "title": "AI入门",
+    "value_kind": 2,
+    "point": 1,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "crash_course_online",
+    "title": "速成网课",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "desk_hotkeys",
+    "title": "工位快捷键",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "learn_in_work",
+    "title": "干中学",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "fadeaway_shot",
+    "title": "后仰跳投",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "sidestep",
+    "title": "闪身步",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "square_dance",
+    "title": "广场舞",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "big_cleanup",
+    "title": "大扫除",
+    "value_kind": 2,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 1,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "bulb_moment",
+    "title": "灯泡时刻",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "review_notes",
+    "title": "复盘笔记",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "rich_world",
+    "title": "世界那么大",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "first_principles",
+    "title": "第一性原理",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "under_ice",
+    "title": "冰面之下",
+    "value_kind": 3,
+    "point": 1,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "problem_split",
+    "title": "问题拆解法",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "world_side_b",
+    "title": "世界B面",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 1
+    }
+  },
+  {
+    "code": "personal_ip",
+    "title": "个人IP",
+    "value_kind": 3,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "greeting_practice",
+    "title": "打招呼练习",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "group_chat_reply",
+    "title": "群聊接话术",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "remember_names",
+    "title": "记住名字",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "meal_buddy",
+    "title": "饭搭子",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 2,
+      "SKILL": 1,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "familiar_table",
+    "title": "熟人局",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 1,
+      "SKILL": 2,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "count_me_in",
+    "title": "算我一个",
+    "value_kind": 4,
+    "point": 1,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 0,
+      "SKILL": 1,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "afterwork_ball",
+    "title": "下班球局",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "small_favor",
+    "title": "顺手的事儿",
+    "value_kind": 4,
+    "point": 0,
+    "level": "LOW",
+    "cost": {
+      "HEALTH": 1,
+      "MIND": 1,
+      "SKILL": 1,
+      "COGNITION": 1,
+      "SOCIAL": 0
+    }
+  }
+]

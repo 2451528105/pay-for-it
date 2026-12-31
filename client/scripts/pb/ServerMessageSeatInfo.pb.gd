@@ -68,7 +68,6 @@ func get_status() -> String:
 	return _status
 
 
-
 func new_bussiness() -> ServerMessageSeatBusinessInfo:
 	_bussiness = ServerMessageSeatBusinessInfo.new()
 	return _bussiness

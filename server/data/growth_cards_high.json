@@ -1,0 +1,282 @@
+[
+  {
+    "code": "gym_year_card",
+    "title": "健身年卡",
+    "value_kind": 0,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "marathon_runner",
+    "title": "马拉松选手",
+    "value_kind": 0,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "mountain_conqueror",
+    "title": "山川征服者",
+    "value_kind": 0,
+    "point": 6,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 7,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "doctor_immune",
+    "title": "医生绝缘体",
+    "value_kind": 0,
+    "point": 7,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 6,
+      "SKILL": 0,
+      "COGNITION": 6,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "mr_optimist",
+    "title": "乐观先生",
+    "value_kind": 1,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 5,
+      "SOCIAL": 5
+    }
+  },
+  {
+    "code": "mind_devotee",
+    "title": "心学拥趸",
+    "value_kind": 1,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 6,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "clutch_turnaround",
+    "title": "绝境翻盘",
+    "value_kind": 1,
+    "point": 6,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 7,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "unbreakable_mind",
+    "title": "无法破防之人",
+    "value_kind": 1,
+    "point": 7,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 6,
+      "MIND": 0,
+      "SKILL": 6,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "project_finisher",
+    "title": "项目终结者",
+    "value_kind": 2,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  {
+    "code": "exec_ceiling",
+    "title": "执行力天花板",
+    "value_kind": 2,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 5,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  {
+    "code": "ai_expert",
+    "title": "AI专家",
+    "value_kind": 2,
+    "point": 6,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 7
+    }
+  },
+  {
+    "code": "finance_master",
+    "title": "理财大师",
+    "value_kind": 2,
+    "point": 7,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 7
+    }
+  },
+  {
+    "code": "market_operator",
+    "title": "操盘手",
+    "value_kind": 3,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  {
+    "code": "trend_helmsman",
+    "title": "风口掌舵人",
+    "value_kind": 3,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 7,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "vast_reading",
+    "title": "遍览群书",
+    "value_kind": 3,
+    "point": 6,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 7,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "high_dim_view",
+    "title": "高纬观察",
+    "value_kind": 3,
+    "point": 7,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 5,
+      "MIND": 7,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "social_mastery",
+    "title": "社交大成",
+    "value_kind": 4,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 5,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "social_butterfly",
+    "title": "交际花",
+    "value_kind": 4,
+    "point": 5,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 5,
+      "COGNITION": 5,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "reliable_partner",
+    "title": "最可靠的伙伴",
+    "value_kind": 4,
+    "point": 6,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 5,
+      "MIND": 6,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "middleman",
+    "title": "中间人",
+    "value_kind": 4,
+    "point": 7,
+    "level": "HIGH",
+    "cost": {
+      "HEALTH": 5,
+      "MIND": 0,
+      "SKILL": 7,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  }
+]

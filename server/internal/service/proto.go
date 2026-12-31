@@ -41,18 +41,45 @@ func ConverToPbSeat(seat *model.SeatInfo) *pb.SeatInfo {
 	}
 }
 
+func ConverToPbGems(gems *model.Gems) *pb.GemsInfo {
+	if gems == nil {
+		return nil
+	}
+	return &pb.GemsInfo{
+		Health:    int32(gems.Health),
+		Mind:      int32(gems.Mind),
+		Skill:     int32(gems.Skill),
+		Cognition: int32(gems.Cognition),
+		Social:    int32(gems.Social),
+		Gold:      int32(gems.Gold),
+	}
+}
+
 func ConverToPbRoomBusiness(business *model.RoomBusiness) *pb.RoomBusinessInfo {
 	if business == nil {
 		return nil
 	}
-	return &pb.RoomBusinessInfo{}
+	return &pb.RoomBusinessInfo{
+		DeckLCount: int32(len(business.DeckL)),
+		DeckMCount: int32(len(business.DeckM)),
+		DeckHCount: int32(len(business.DeckH)),
+		ShowL:      append([]string{}, business.ShowL[:]...),
+		ShowM:      append([]string{}, business.ShowM[:]...),
+		ShowH:      append([]string{}, business.ShowH[:]...),
+		Bank:       ConverToPbGems(business.Bank),
+	}
 }
 
 func ConverToPbSeatBusiness(business *model.SeatBussiness) *pb.SeatBusinessInfo {
 	if business == nil {
 		return nil
 	}
-	return &pb.SeatBusinessInfo{}
+	return &pb.SeatBusinessInfo{
+		Gems:   ConverToPbGems(business.Gems),
+		CardsL: append([]string{}, business.Cards_L...),
+		CardsM: append([]string{}, business.Cards_M...),
+		CardsH: append([]string{}, business.Cards_H...),
+	}
 }
 
 func ConverToPbUser(user *model.User) *pb.UserInfo {

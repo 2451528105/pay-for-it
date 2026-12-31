@@ -213,6 +213,9 @@ func ReadyGame(RoomID int64, seatID int32, uid string, r bool) (roomInfo *model.
 		return nil, fmt.Errorf("seat uid not match")
 	}
 	seat.Ready = r
+	if room.TotalReady() {
+		room.GameStart()
+	}
 	if err := saveRoomToHot(room); err != nil {
 		return nil, err
 	}

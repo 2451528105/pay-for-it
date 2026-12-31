@@ -520,16 +520,105 @@ func (x *SeatInfo) GetOnline() bool {
 	return false
 }
 
+// 宝石数量
+type GemsInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Health        int32                  `protobuf:"varint,1,opt,name=health,proto3" json:"health,omitempty"`
+	Mind          int32                  `protobuf:"varint,2,opt,name=mind,proto3" json:"mind,omitempty"`
+	Skill         int32                  `protobuf:"varint,3,opt,name=skill,proto3" json:"skill,omitempty"`
+	Cognition     int32                  `protobuf:"varint,4,opt,name=cognition,proto3" json:"cognition,omitempty"`
+	Social        int32                  `protobuf:"varint,5,opt,name=social,proto3" json:"social,omitempty"`
+	Gold          int32                  `protobuf:"varint,6,opt,name=gold,proto3" json:"gold,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GemsInfo) Reset() {
+	*x = GemsInfo{}
+	mi := &file_server_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GemsInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GemsInfo) ProtoMessage() {}
+
+func (x *GemsInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_server_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GemsInfo.ProtoReflect.Descriptor instead.
+func (*GemsInfo) Descriptor() ([]byte, []int) {
+	return file_server_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GemsInfo) GetHealth() int32 {
+	if x != nil {
+		return x.Health
+	}
+	return 0
+}
+
+func (x *GemsInfo) GetMind() int32 {
+	if x != nil {
+		return x.Mind
+	}
+	return 0
+}
+
+func (x *GemsInfo) GetSkill() int32 {
+	if x != nil {
+		return x.Skill
+	}
+	return 0
+}
+
+func (x *GemsInfo) GetCognition() int32 {
+	if x != nil {
+		return x.Cognition
+	}
+	return 0
+}
+
+func (x *GemsInfo) GetSocial() int32 {
+	if x != nil {
+		return x.Social
+	}
+	return 0
+}
+
+func (x *GemsInfo) GetGold() int32 {
+	if x != nil {
+		return x.Gold
+	}
+	return 0
+}
+
 // 座位业务信息
 type SeatBusinessInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Gems          *GemsInfo              `protobuf:"bytes,1,opt,name=gems,proto3" json:"gems,omitempty"`
+	CardsL        []string               `protobuf:"bytes,2,rep,name=cards_l,json=cardsL,proto3" json:"cards_l,omitempty"`
+	CardsM        []string               `protobuf:"bytes,3,rep,name=cards_m,json=cardsM,proto3" json:"cards_m,omitempty"`
+	CardsH        []string               `protobuf:"bytes,4,rep,name=cards_h,json=cardsH,proto3" json:"cards_h,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SeatBusinessInfo) Reset() {
 	*x = SeatBusinessInfo{}
-	mi := &file_server_message_proto_msgTypes[8]
+	mi := &file_server_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -541,7 +630,7 @@ func (x *SeatBusinessInfo) String() string {
 func (*SeatBusinessInfo) ProtoMessage() {}
 
 func (x *SeatBusinessInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_server_message_proto_msgTypes[8]
+	mi := &file_server_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -554,19 +643,54 @@ func (x *SeatBusinessInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SeatBusinessInfo.ProtoReflect.Descriptor instead.
 func (*SeatBusinessInfo) Descriptor() ([]byte, []int) {
-	return file_server_message_proto_rawDescGZIP(), []int{8}
+	return file_server_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SeatBusinessInfo) GetGems() *GemsInfo {
+	if x != nil {
+		return x.Gems
+	}
+	return nil
+}
+
+func (x *SeatBusinessInfo) GetCardsL() []string {
+	if x != nil {
+		return x.CardsL
+	}
+	return nil
+}
+
+func (x *SeatBusinessInfo) GetCardsM() []string {
+	if x != nil {
+		return x.CardsM
+	}
+	return nil
+}
+
+func (x *SeatBusinessInfo) GetCardsH() []string {
+	if x != nil {
+		return x.CardsH
+	}
+	return nil
 }
 
 // 房间业务信息
 type RoomBusinessInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeckLCount    int32                  `protobuf:"varint,1,opt,name=deck_l_count,json=deckLCount,proto3" json:"deck_l_count,omitempty"`
+	DeckMCount    int32                  `protobuf:"varint,2,opt,name=deck_m_count,json=deckMCount,proto3" json:"deck_m_count,omitempty"`
+	DeckHCount    int32                  `protobuf:"varint,3,opt,name=deck_h_count,json=deckHCount,proto3" json:"deck_h_count,omitempty"`
+	ShowL         []string               `protobuf:"bytes,4,rep,name=show_l,json=showL,proto3" json:"show_l,omitempty"`
+	ShowM         []string               `protobuf:"bytes,5,rep,name=show_m,json=showM,proto3" json:"show_m,omitempty"`
+	ShowH         []string               `protobuf:"bytes,6,rep,name=show_h,json=showH,proto3" json:"show_h,omitempty"`
+	Bank          *GemsInfo              `protobuf:"bytes,7,opt,name=bank,proto3" json:"bank,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RoomBusinessInfo) Reset() {
 	*x = RoomBusinessInfo{}
-	mi := &file_server_message_proto_msgTypes[9]
+	mi := &file_server_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -578,7 +702,7 @@ func (x *RoomBusinessInfo) String() string {
 func (*RoomBusinessInfo) ProtoMessage() {}
 
 func (x *RoomBusinessInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_server_message_proto_msgTypes[9]
+	mi := &file_server_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -591,7 +715,56 @@ func (x *RoomBusinessInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomBusinessInfo.ProtoReflect.Descriptor instead.
 func (*RoomBusinessInfo) Descriptor() ([]byte, []int) {
-	return file_server_message_proto_rawDescGZIP(), []int{9}
+	return file_server_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *RoomBusinessInfo) GetDeckLCount() int32 {
+	if x != nil {
+		return x.DeckLCount
+	}
+	return 0
+}
+
+func (x *RoomBusinessInfo) GetDeckMCount() int32 {
+	if x != nil {
+		return x.DeckMCount
+	}
+	return 0
+}
+
+func (x *RoomBusinessInfo) GetDeckHCount() int32 {
+	if x != nil {
+		return x.DeckHCount
+	}
+	return 0
+}
+
+func (x *RoomBusinessInfo) GetShowL() []string {
+	if x != nil {
+		return x.ShowL
+	}
+	return nil
+}
+
+func (x *RoomBusinessInfo) GetShowM() []string {
+	if x != nil {
+		return x.ShowM
+	}
+	return nil
+}
+
+func (x *RoomBusinessInfo) GetShowH() []string {
+	if x != nil {
+		return x.ShowH
+	}
+	return nil
+}
+
+func (x *RoomBusinessInfo) GetBank() *GemsInfo {
+	if x != nil {
+		return x.Bank
+	}
+	return nil
 }
 
 var File_server_message_proto protoreflect.FileDescriptor
@@ -633,9 +806,30 @@ const file_server_message_proto_rawDesc = "" +
 	"\x05ready\x18\x05 \x01(\bR\x05ready\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x122\n" +
 	"\tbussiness\x18\a \x01(\v2\x14.pb.SeatBusinessInfoR\tbussiness\x12\x16\n" +
-	"\x06online\x18\b \x01(\bR\x06online\"\x12\n" +
-	"\x10SeatBusinessInfo\"\x12\n" +
-	"\x10RoomBusinessInfoB\x06Z\x04.;pbb\x06proto3"
+	"\x06online\x18\b \x01(\bR\x06online\"\x96\x01\n" +
+	"\bGemsInfo\x12\x16\n" +
+	"\x06health\x18\x01 \x01(\x05R\x06health\x12\x12\n" +
+	"\x04mind\x18\x02 \x01(\x05R\x04mind\x12\x14\n" +
+	"\x05skill\x18\x03 \x01(\x05R\x05skill\x12\x1c\n" +
+	"\tcognition\x18\x04 \x01(\x05R\tcognition\x12\x16\n" +
+	"\x06social\x18\x05 \x01(\x05R\x06social\x12\x12\n" +
+	"\x04gold\x18\x06 \x01(\x05R\x04gold\"\x7f\n" +
+	"\x10SeatBusinessInfo\x12 \n" +
+	"\x04gems\x18\x01 \x01(\v2\f.pb.GemsInfoR\x04gems\x12\x17\n" +
+	"\acards_l\x18\x02 \x03(\tR\x06cardsL\x12\x17\n" +
+	"\acards_m\x18\x03 \x03(\tR\x06cardsM\x12\x17\n" +
+	"\acards_h\x18\x04 \x03(\tR\x06cardsH\"\xdf\x01\n" +
+	"\x10RoomBusinessInfo\x12 \n" +
+	"\fdeck_l_count\x18\x01 \x01(\x05R\n" +
+	"deckLCount\x12 \n" +
+	"\fdeck_m_count\x18\x02 \x01(\x05R\n" +
+	"deckMCount\x12 \n" +
+	"\fdeck_h_count\x18\x03 \x01(\x05R\n" +
+	"deckHCount\x12\x15\n" +
+	"\x06show_l\x18\x04 \x03(\tR\x05showL\x12\x15\n" +
+	"\x06show_m\x18\x05 \x03(\tR\x05showM\x12\x15\n" +
+	"\x06show_h\x18\x06 \x03(\tR\x05showH\x12 \n" +
+	"\x04bank\x18\a \x01(\v2\f.pb.GemsInfoR\x04bankB\x06Z\x04.;pbb\x06proto3"
 
 var (
 	file_server_message_proto_rawDescOnce sync.Once
@@ -649,7 +843,7 @@ func file_server_message_proto_rawDescGZIP() []byte {
 	return file_server_message_proto_rawDescData
 }
 
-var file_server_message_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_server_message_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_server_message_proto_goTypes = []any{
 	(*LoginGameResponse)(nil),  // 0: pb.LoginGameResponse
 	(*CreateRoomResponse)(nil), // 1: pb.CreateRoomResponse
@@ -659,22 +853,25 @@ var file_server_message_proto_goTypes = []any{
 	(*UserInfo)(nil),           // 5: pb.UserInfo
 	(*RoomInfo)(nil),           // 6: pb.RoomInfo
 	(*SeatInfo)(nil),           // 7: pb.SeatInfo
-	(*SeatBusinessInfo)(nil),   // 8: pb.SeatBusinessInfo
-	(*RoomBusinessInfo)(nil),   // 9: pb.RoomBusinessInfo
+	(*GemsInfo)(nil),           // 8: pb.GemsInfo
+	(*SeatBusinessInfo)(nil),   // 9: pb.SeatBusinessInfo
+	(*RoomBusinessInfo)(nil),   // 10: pb.RoomBusinessInfo
 }
 var file_server_message_proto_depIdxs = []int32{
-	5, // 0: pb.LoginGameResponse.user_info:type_name -> pb.UserInfo
-	6, // 1: pb.LoginGameResponse.room_info:type_name -> pb.RoomInfo
-	6, // 2: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
-	6, // 3: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
-	7, // 4: pb.RoomInfo.seats_info:type_name -> pb.SeatInfo
-	9, // 5: pb.RoomInfo.bussiness:type_name -> pb.RoomBusinessInfo
-	8, // 6: pb.SeatInfo.bussiness:type_name -> pb.SeatBusinessInfo
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	5,  // 0: pb.LoginGameResponse.user_info:type_name -> pb.UserInfo
+	6,  // 1: pb.LoginGameResponse.room_info:type_name -> pb.RoomInfo
+	6,  // 2: pb.CreateRoomResponse.room_info:type_name -> pb.RoomInfo
+	6,  // 3: pb.JoinRoomResponse.room_info:type_name -> pb.RoomInfo
+	7,  // 4: pb.RoomInfo.seats_info:type_name -> pb.SeatInfo
+	10, // 5: pb.RoomInfo.bussiness:type_name -> pb.RoomBusinessInfo
+	9,  // 6: pb.SeatInfo.bussiness:type_name -> pb.SeatBusinessInfo
+	8,  // 7: pb.SeatBusinessInfo.gems:type_name -> pb.GemsInfo
+	8,  // 8: pb.RoomBusinessInfo.bank:type_name -> pb.GemsInfo
+	9,  // [9:9] is the sub-list for method output_type
+	9,  // [9:9] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_server_message_proto_init() }
@@ -688,7 +885,7 @@ func file_server_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_server_message_proto_rawDesc), len(file_server_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

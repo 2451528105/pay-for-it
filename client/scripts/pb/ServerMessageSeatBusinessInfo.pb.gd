@@ -7,29 +7,344 @@ extends RefCounted
 # Source: server_message.proto
 # DO NOT EDIT
 
+# Fields
+var _gems: ServerMessageGemsInfo = null
+var _cards_l: Array[String] = []
+var _cards_m: Array[String] = []
+var _cards_h: Array[String] = []
+
+# Accessors
+
+
+func new_gems() -> ServerMessageGemsInfo:
+	_gems = ServerMessageGemsInfo.new()
+	return _gems
+
+
+func get_gems() -> ServerMessageGemsInfo:
+	return _gems
+
+
+func add_cards_l(value: String) -> void:
+	_cards_l.append(value)
+
+
+func get_cards_l() -> Array[String]:
+	return _cards_l
+
+
+func add_cards_m(value: String) -> void:
+	_cards_m.append(value)
+
+
+func get_cards_m() -> Array[String]:
+	return _cards_m
+
+
+func add_cards_h(value: String) -> void:
+	_cards_h.append(value)
+
+
+func get_cards_h() -> Array[String]:
+	return _cards_h
+
+
 # Serialization
 
 
 func to_bytes() -> PackedByteArray:
 	"""Serialize message to bytes."""
-	return PackedByteArray()
+	var result: PackedByteArray = PackedByteArray()
+	# Field gems
+	if _gems != null:
+		result.append_array(ProtoCoreUtils.encode_varint(10))
+		var msg_data: PackedByteArray = _gems.to_bytes()
+		result.append_array(ProtoCoreUtils.encode_varint(msg_data.size()))
+		result.append_array(msg_data)
+	# Field cards_l (repeated)
+	for item in _cards_l:
+		result.append_array(ProtoCoreUtils.encode_varint(18))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field cards_m (repeated)
+	for item in _cards_m:
+		result.append_array(ProtoCoreUtils.encode_varint(26))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	# Field cards_h (repeated)
+	for item in _cards_h:
+		result.append_array(ProtoCoreUtils.encode_varint(34))
+		var str_data: PackedByteArray = ProtoCoreUtils.encode_string(item)
+		result.append_array(ProtoCoreUtils.encode_varint(str_data.size()))
+		result.append_array(str_data)
+	return result
 
 
-func from_bytes(_data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
+func from_bytes(data: PackedByteArray) -> ProtoCoreUtils.ProtobufError:
 	"""Deserialize message from bytes."""
+	var offset: int = 0
+
+	while offset < data.size():
+		# Read field tag
+		var tag_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(data, offset)
+		if tag_result["size"] == -1:
+			return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+		var tag: int = tag_result["value"]
+		offset += tag_result["size"]
+
+		var field_number: int = ProtoCoreUtils.get_field_number(tag)
+		var wire_type: int = ProtoCoreUtils.get_wire_type(tag)
+
+		match field_number:
+			1:
+				# Field gems
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				var msg_data: PackedByteArray = data.slice(offset, offset + length)
+				_gems = ServerMessageGemsInfo.new()
+				var msg_result: ProtoCoreUtils.ProtobufError = _gems.from_bytes(msg_data)
+				if msg_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+					return msg_result
+				offset += length
+			2:
+				# Field cards_l
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_cards_l.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			3:
+				# Field cards_m
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_cards_m.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			4:
+				# Field cards_h
+				var length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+						data,
+						offset
+				)
+				if length_result["size"] == -1:
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+				offset += length_result["size"]
+				var length: int = length_result["value"]
+				if offset + length > data.size():
+					return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_MISMATCH
+				_cards_h.append(ProtoCoreUtils.decode_string(data, offset, length))
+				offset += length
+			_:
+				# Skip unknown field
+				match wire_type:
+					0:  # Varint
+						var skip_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+								data,
+								offset
+						)
+						if skip_result["size"] == -1:
+							return ProtoCoreUtils.ProtobufError.VARINT_NOT_FOUND
+						offset += skip_result["size"]
+					1:  # Fixed64
+						offset += 8
+					2:  # Length-delimited
+						var skip_length_result: Dictionary[String, int] = ProtoCoreUtils.decode_varint(
+								data,
+								offset
+						)
+						if skip_length_result["size"] == -1:
+							return ProtoCoreUtils.ProtobufError.LENGTH_DELIMITED_SIZE_NOT_FOUND
+						offset += skip_length_result["size"] + skip_length_result["value"]
+					5:  # Fixed32
+						offset += 4
+					_:
+						return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+
 	return ProtoCoreUtils.ProtobufError.NO_ERRORS
 
 
-func to_text(_indent_level: int = 0) -> String:
+func to_text(indent_level: int = 0) -> String:
 	"""Serialize message to protobuf text format."""
-	return ""
+	var result: String = ""
+	var indent: String = "\t".repeat(indent_level)
+
+	# Field gems
+	if _gems != null:
+		result += indent + "gems {\n"
+		result += _gems.to_text(indent_level + 1)
+		result += indent + "}\n"
+
+	# Repeated field cards_l
+	for item in _cards_l:
+		result += indent + 'cards_l: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	# Repeated field cards_m
+	for item in _cards_m:
+		result += indent + 'cards_m: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	# Repeated field cards_h
+	for item in _cards_h:
+		result += indent + 'cards_h: "' + ProtoCoreUtils.escape_string_text_format(item) + '"\n'
+
+	return result
 
 
-func from_text(_text: String) -> ProtoCoreUtils.ProtobufError:
+func from_text(text: String) -> ProtoCoreUtils.ProtobufError:
 	"""Deserialize message from protobuf text format."""
+	var pos: int = 0
+
+	while pos < text.length():
+		# Skip whitespace and comments
+		pos = ProtoCoreUtils.skip_whitespace(text, pos)
+		if pos >= text.length():
+			break
+
+		# Parse field name
+		var name_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_identifier(text, pos)
+		if "error" in name_result:
+			push_error(name_result["error"])
+			return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+		var field_name: String = name_result["value"]
+		pos = name_result["pos"]
+
+		# Skip whitespace before colon
+		pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+		# Match field name and parse value
+		match field_name:
+			"gems":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				# Parse message
+				if pos < text.length() and text[pos] == "{":
+					pos = pos + 1  # Skip opening brace
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+					# Extract message body
+					var msg_start: int = pos
+					var depth: int = 1
+					while pos < text.length() and depth > 0:
+						if text[pos] == "{":
+							depth = depth + 1
+						elif text[pos] == "}":
+							depth = depth - 1
+							if depth == 0:
+								break
+						pos = pos + 1
+
+					var msg_text: String = text.substr(msg_start, pos - msg_start)
+					pos = pos + 1  # Skip closing brace
+
+					_gems = ServerMessageGemsInfo.new()
+					var parse_result: ProtoCoreUtils.ProtobufError = _gems.from_text(msg_text)
+					if parse_result != ProtoCoreUtils.ProtobufError.NO_ERRORS:
+						return parse_result
+			"cards_l":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_cards_l.append(str_result["value"])
+				pos = str_result["pos"]
+			"cards_m":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_cards_m.append(str_result["value"])
+				pos = str_result["pos"]
+			"cards_h":
+				# Parse colon
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+
+				var str_result: Dictionary[String, Variant] = ProtoCoreUtils.parse_string_literal(
+						text,
+						pos
+				)
+				if "error" in str_result:
+					return ProtoCoreUtils.ProtobufError.UNDEFINED_STATE
+				_cards_h.append(str_result["value"])
+				pos = str_result["pos"]
+			_:
+				# Unknown field - skip it
+				push_warning("Unknown field: " + field_name)
+				# Try to skip the value
+				pos = ProtoCoreUtils.skip_whitespace(text, pos)
+				if pos < text.length() and text[pos] == ":":
+					pos = pos + 1
+					pos = ProtoCoreUtils.skip_whitespace(text, pos)
+					if pos < text.length() and text[pos] == "{":
+						# Skip message body
+						var depth: int = 1
+						pos = pos + 1
+						while pos < text.length() and depth > 0:
+							if text[pos] == "{":
+								depth = depth + 1
+							elif text[pos] == "}":
+								depth = depth - 1
+							pos = pos + 1
+					else:
+						# Skip to next field
+						while pos < text.length() and text[pos] not in ["\n", "#"]:
+							pos = pos + 1
+
 	return ProtoCoreUtils.ProtobufError.NO_ERRORS
 
 
 func _to_string() -> String:
 	"""Generate debug string representation."""
-	return "SeatBusinessInfo {}"
+	var parts: Array[String] = []
+
+	if _gems != null:
+		parts.append("gems: " + str(_gems))
+	if _cards_l.size() > 0:
+		parts.append("cards_l: " + str(_cards_l))
+	if _cards_m.size() > 0:
+		parts.append("cards_m: " + str(_cards_m))
+	if _cards_h.size() > 0:
+		parts.append("cards_h: " + str(_cards_h))
+
+	return "SeatBusinessInfo { " + ", ".join(parts) + " }"

@@ -53,11 +53,29 @@ message SeatInfo {
     SeatBusinessInfo bussiness = 7;
     bool online = 8;
 }
+// 宝石数量
+message GemsInfo {
+    int32 health = 1;
+    int32 mind = 2;
+    int32 skill = 3;
+    int32 cognition = 4;
+    int32 social = 5;
+    int32 gold = 6;
+}
 // 座位业务信息
 message SeatBusinessInfo {
-   
+    GemsInfo gems = 1;
+    repeated string cards_l = 2;
+    repeated string cards_m = 3;
+    repeated string cards_h = 4;
 }
 // 房间业务信息
 message RoomBusinessInfo {
-   
+    int32 deck_l_count = 1;
+    int32 deck_m_count = 2;
+    int32 deck_h_count = 3;
+    repeated string show_l = 4;
+    repeated string show_m = 5;
+    repeated string show_h = 6;
+    GemsInfo bank = 7;
 }

@@ -1,0 +1,422 @@
+[
+  {
+    "code": "regular_schedule",
+    "title": "规律作息表",
+    "value_kind": 0,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "endurance_train",
+    "title": "耐力训练",
+    "value_kind": 0,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 3,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "gym_month_card",
+    "title": "健身月卡",
+    "value_kind": 0,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 2,
+      "SKILL": 3,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "outdoor_trail",
+    "title": "户外越野",
+    "value_kind": 0,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 2,
+      "SOCIAL": 4
+    }
+  },
+  {
+    "code": "steam_sauna",
+    "title": "蒸桑拿",
+    "value_kind": 0,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  {
+    "code": "lean_meal",
+    "title": "美味减脂餐",
+    "value_kind": 0,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "reverse_comeback",
+    "title": "逆风翻盘",
+    "value_kind": 1,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "meditate_ten_min",
+    "title": "冥想十分钟",
+    "value_kind": 1,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "drain_expert",
+    "title": "外耗专家",
+    "value_kind": 1,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 3,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "go_veteran",
+    "title": "围棋老手",
+    "value_kind": 1,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  {
+    "code": "steady_play",
+    "title": "稳定发挥",
+    "value_kind": 1,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "clutch player",
+    "title": "关键先生",
+    "value_kind": 1,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 5
+    }
+  },
+  {
+    "code": "side_hustle_pro",
+    "title": "兼职小能手",
+    "value_kind": 2,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "standard_workflow",
+    "title": "标准化工作流",
+    "value_kind": 2,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "ai_regular",
+    "title": "AI熟手",
+    "value_kind": 2,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "solid_execution",
+    "title": "可靠执行力",
+    "value_kind": 2,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 4,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "money_manager",
+    "title": "理财高手",
+    "value_kind": 2,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 0,
+      "SKILL": 0,
+      "COGNITION": 4,
+      "SOCIAL": 4
+    }
+  },
+  {
+    "code": "no_ball_boy",
+    "title": "没篮少年",
+    "value_kind": 2,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 5,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "counter_notes",
+    "title": "反常识笔记",
+    "value_kind": 3,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "high_view",
+    "title": "高位观察",
+    "value_kind": 3,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 2
+    }
+  },
+  {
+    "code": "chance_radar",
+    "title": "机会雷达",
+    "value_kind": 3,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "model_thinking",
+    "title": "模型思维",
+    "value_kind": 3,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 4,
+      "SKILL": 2,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "trend_watcher",
+    "title": "风口观察者",
+    "value_kind": 3,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 4
+    }
+  },
+  {
+    "code": "reading_habit",
+    "title": "手不释卷",
+    "value_kind": 3,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 3,
+      "COGNITION": 0,
+      "SOCIAL": 3
+    }
+  },
+  {
+    "code": "friend_of_friend",
+    "title": "朋友的朋友",
+    "value_kind": 4,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "social_small_win",
+    "title": "社交小成",
+    "value_kind": 4,
+    "point": 2,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 0,
+      "SKILL": 3,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "word_of_mouth",
+    "title": "口碑发酵",
+    "value_kind": 4,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 3,
+      "MIND": 3,
+      "SKILL": 0,
+      "COGNITION": 2,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "lady_friend",
+    "title": "妇女之友",
+    "value_kind": 4,
+    "point": 3,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 2,
+      "MIND": 2,
+      "SKILL": 0,
+      "COGNITION": 4,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "opposite_bro",
+    "title": "异性兄弟",
+    "value_kind": 4,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 4,
+      "MIND": 0,
+      "SKILL": 4,
+      "COGNITION": 0,
+      "SOCIAL": 0
+    }
+  },
+  {
+    "code": "smooth_fixer",
+    "title": "圆场小能手",
+    "value_kind": 4,
+    "point": 4,
+    "level": "MEDIUM",
+    "cost": {
+      "HEALTH": 0,
+      "MIND": 5,
+      "SKILL": 0,
+      "COGNITION": 3,
+      "SOCIAL": 0
+    }
+  }
+]
